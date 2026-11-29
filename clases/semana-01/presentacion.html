@@ -859,7 +859,7 @@
       <div class="brand">
         <span class="brand-dot"></span>
         <span>WTDev · Semana 1</span>
-        <button id="counterBtn" type="button" class="pill pill-btn" title="Abrir índice (G)">1 / 13</button>
+        <button id="counterBtn" type="button" class="pill pill-btn" title="Abrir índice (G)">1 / 14</button>
       </div>
       <div class="controls">
         <button id="themeBtn" type="button" title="Cambiar tema (T)">OLED</button>
@@ -955,7 +955,56 @@ ls</code></pre>
         </div>
       </section>
 
-      <!-- SLIDE 4: INTERACTIVO #1 — CÓMO FUNCIONA TS (VS CODE vs NODE vs V8) -->
+      <!-- SLIDE 4: ¿QUÉ ES TYPESCRIPT, DÓNDE SE USA Y PARA QUÉ SIRVE? -->
+      <section class="slide wide" data-title="Teoría · ¿Qué es TypeScript?">
+        <p class="eyebrow">Bloque 3 · Introducción a TypeScript</p>
+        <h2>¿Qué es TypeScript, dónde se usa y para qué sirve?</h2>
+        <p class="lead">
+          <strong>TypeScript (TS)</strong> es JavaScript con <strong>tipado estático</strong>: el mismo lenguaje que mueve la web, pero con un verificador que te avisa errores <em>antes</em> de ejecutar el programa.
+        </p>
+
+        <div class="grid-3">
+          <div class="card accent-ts">
+            <span class="phase-num">01 · Qué es</span>
+            <h3>JavaScript con cinturón de seguridad</h3>
+            <p>Creado por Microsoft sobre JavaScript. Le suma <strong>etiquetas de tipo</strong> (<code>string</code>, <code>number</code>, <code>boolean</code>) para dejar claro qué dato guarda cada variable.</p>
+            <p>JS es escribir sin corrector; TS es escribir con <strong>corrector en vivo en VS Code</strong>.</p>
+          </div>
+
+          <div class="card accent-node">
+            <span class="phase-num node">02 · Dónde se usa</span>
+            <h3>Frontend, Backend y todo el stack web</h3>
+            <p>• <strong>Frontend (navegador):</strong> React, Next.js, Angular, Vue.</p>
+            <p>• <strong>Backend (servidor):</strong> Node.js + Express y APIs (Semana 10).</p>
+            <p>• <strong>Industria:</strong> es el estándar actual en equipos profesionales.</p>
+          </div>
+
+          <div class="card accent-js">
+            <span class="phase-num">03 · Para qué sirve</span>
+            <h3>Menos bugs y mejor autocompletado</h3>
+            <p>• <strong>Detecta errores antes de correr:</strong> frena mezclas de tipos y variables mal escritas.</p>
+            <p>• <strong>Autocompletado:</strong> VS Code sabe qué es cada dato y te ayuda al tipear.</p>
+            <p>• <strong>Código legible:</strong> se entiende mucho más fácil en proyectos reales.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <div class="card" style="padding: 12px 14px;">
+            <span class="phase-num err">JavaScript (sin red de seguridad)</span>
+            <pre class="code-block" style="margin-top: 6px;"><code><span class="tok-kw">let</span> precio = <span class="tok-num">1500</span>;
+precio = <span class="tok-str">"mil quinientos"</span>; <span class="tok-cmt">// JS no avisa nada</span>
+console.log(precio * <span class="tok-num">2</span>);  <span class="tok-cmt">// Explota recién al correr: NaN</span></code></pre>
+          </div>
+          <div class="card" style="padding: 12px 14px;">
+            <span class="phase-num node">TypeScript (te frena mientras escribís)</span>
+            <pre class="code-block" style="margin-top: 6px;"><code><span class="tok-kw">let</span> precio: <span class="tok-type">number</span> = <span class="tok-num">1500</span>;
+<span class="tok-err">precio</span> = <span class="tok-str">"mil quinientos"</span>; <span class="tok-cmt">// ✗ Error rojo en VS Code al instante</span>
+console.log(precio * <span class="tok-num">2</span>);  <span class="tok-cmt">// Nunca llega roto al usuario</span></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: INTERACTIVO #1 — CÓMO FUNCIONA TS (VS CODE vs NODE vs V8) -->
       <section class="slide wide" data-title="Interactivo · Cómo funciona TS (VS Code vs Node)">
         <p class="eyebrow">Viernes · Bloque 3 · Interactivo #1</p>
         <h2>Qué pasa en tu PC cuando corrés TypeScript</h2>
