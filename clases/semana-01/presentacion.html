@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WTDev — Semana 1: TypeScript desde Cero, Sin Magia</title>
+    <title>WTDev — Semana 1: TypeScript desde Cero</title>
     <style>
       :root {
         --bg: #ffffff;
@@ -505,7 +505,7 @@
         gap: 6px;
       }
 
-      /* Widget #1: Anti-Magic Pipeline */
+      /* Widget #1: TS Pipeline */
       .pipeline-steps {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -871,7 +871,7 @@
       <!-- SLIDE 1: PORTADA -->
       <section class="slide active" data-title="Portada · Semana 1">
         <p class="eyebrow">Fase 1 · Lógica Pura en TypeScript</p>
-        <h1>TypeScript desde cero,<br />sin magia.</h1>
+        <h1>TypeScript desde cero:<br />fundamentos y lógica.</h1>
         <p class="lead">
           Hoy dejamos atrás la caja negra: auditamos sus primeros Pull Requests como en un equipo real, entendemos qué hace tu computadora cuando corrés <code>node archivo.ts</code> y construimos la base de lógica que sostiene las próximas 11 semanas.
         </p>
@@ -955,10 +955,10 @@ ls</code></pre>
         </div>
       </section>
 
-      <!-- SLIDE 4: INTERACTIVO #1 — SIN MAGIA (VS CODE vs NODE vs V8) -->
-      <section class="slide wide" data-title="Interactivo · Sin Magia (TS vs Node)">
+      <!-- SLIDE 4: INTERACTIVO #1 — CÓMO FUNCIONA TS (VS CODE vs NODE vs V8) -->
+      <section class="slide wide" data-title="Interactivo · Cómo funciona TS (VS Code vs Node)">
         <p class="eyebrow">Viernes · Bloque 3 · Interactivo #1</p>
-        <h2>Sin magia: qué pasa en tu PC cuando corrés TypeScript</h2>
+        <h2>Qué pasa en tu PC cuando corrés TypeScript</h2>
         <p class="lead">
           Tu procesador solo entiende ceros y unos. Tocá cada etapa del pipeline y alterná entre código válido y código con error de tipo para ver qué hace <strong>VS Code</strong> y qué hace <strong>Node.js</strong>.
         </p>
@@ -967,7 +967,7 @@ ls</code></pre>
           <div class="panel-bar">
             <div class="btn-group">
               <button id="amValidBtn" type="button" class="chip active">Ejemplo 1: Código válido</button>
-              <button id="amErrBtn" type="button" class="chip">Ejemplo 2: Error de tipo (¡Demo Anti-Magia!)</button>
+              <button id="amErrBtn" type="button" class="chip">Ejemplo 2: Error de tipo en vivo</button>
             </div>
             <span class="pill">Hacé clic en las 3 etapas ↓</span>
           </div>
@@ -1466,7 +1466,7 @@ cd entregas/tu-usuario/semana-01</code></pre>
       });
 
       /* ================================
-         WIDGET #1: SIN MAGIA (VS CODE vs NODE)
+         WIDGET #1: PIPELINE TS (VS CODE vs NODE)
          ================================ */
       const amValidBtn = document.getElementById('amValidBtn');
       const amErrBtn = document.getElementById('amErrBtn');
@@ -1478,7 +1478,7 @@ cd entregas/tu-usuario/semana-01</code></pre>
       let amMode = 'valid'; // 'valid' | 'error'
       let amStage = 0;      // 0: VS Code, 1: Node strip, 2: V8/CPU
 
-      function renderAntiMagic() {
+      function renderTsPipeline() {
         amValidBtn.classList.toggle('active', amMode === 'valid');
         amErrBtn.classList.toggle('active', amMode === 'error');
         amStageBtns.forEach((b, i) => b.classList.toggle('active', i === amStage));
@@ -1514,17 +1514,17 @@ cd entregas/tu-usuario/semana-01</code></pre>
           amOutputBox.innerHTML = isErr
             ? `<div><span class="term-prompt">$</span> node demo.ts</div>
                <div class="term-warn">Mateo tiene veinte años</div>
-               <div class="term-hl"><strong>¡Moraleja Anti-Magia!</strong> Corrió igual aunque estaba roto en TS. Si después hacías <code>edad + 1</code> daba <code>"veinte1"</code>. <strong>Jamás ignores subrayados rojos en VS Code.</strong></div>`
+               <div class="term-hl"><strong>Regla clave:</strong> Corrió igual aunque estaba roto en TS. Si después hacías <code>edad + 1</code> daba <code>"veinte1"</code>. <strong>Jamás ignores subrayados rojos en VS Code.</strong></div>`
             : `<div><span class="term-prompt">$</span> node demo.ts</div>
                <div class="term-ok">Mateo tiene 25 años</div>
                <div class="term-muted">V8 tradujo ese JavaScript a instrucciones de tu CPU y mostró el resultado en la terminal.</div>`;
         }
       }
 
-      amValidBtn.addEventListener('click', () => { amMode = 'valid'; renderAntiMagic(); });
-      amErrBtn.addEventListener('click', () => { amMode = 'error'; renderAntiMagic(); });
-      amStageBtns.forEach((btn, i) => btn.addEventListener('click', () => { amStage = i; renderAntiMagic(); }));
-      renderAntiMagic();
+      amValidBtn.addEventListener('click', () => { amMode = 'valid'; renderTsPipeline(); });
+      amErrBtn.addEventListener('click', () => { amMode = 'error'; renderTsPipeline(); });
+      amStageBtns.forEach((btn, i) => btn.addEventListener('click', () => { amStage = i; renderTsPipeline(); }));
+      renderTsPipeline();
 
       /* ================================
          WIDGET #2: SIMULADOR IF / ELSE IF
