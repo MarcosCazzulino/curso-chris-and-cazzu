@@ -18,7 +18,6 @@
         --cta-bg: #0a0a0a;
         --cta-fg: #ffffff;
 
-        /* Semantic accents */
         --ts: #2563eb;
         --ts-bg: #eff6ff;
         --ts-border: #bfdbfe;
@@ -94,28 +93,11 @@
         --code-muted: #9ca3af;
       }
 
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      @supports not selector(::-webkit-scrollbar) {
-        * {
-          scrollbar-width: thin;
-          scrollbar-color: var(--border-strong) transparent;
-        }
-        pre.code-block {
-          scrollbar-color: #2f3646 transparent;
-        }
-      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
 
       ::-webkit-scrollbar { width: 6px; height: 6px; }
       ::-webkit-scrollbar-track { background: transparent; }
       ::-webkit-scrollbar-thumb { background-color: var(--border-strong); border-radius: 999px; }
-      ::-webkit-scrollbar-thumb:hover { background-color: var(--subtle); }
-      ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
-      ::-webkit-scrollbar-corner { background: transparent; }
 
       html, body { height: 100%; }
 
@@ -131,12 +113,7 @@
       }
 
       /* Progress bar */
-      .progress-track {
-        height: 3px;
-        width: 100%;
-        background: var(--border);
-        flex-shrink: 0;
-      }
+      .progress-track { height: 3px; width: 100%; background: var(--border); flex-shrink: 0; }
       .progress-fill {
         height: 100%;
         background: linear-gradient(90deg, var(--accent), var(--fg));
@@ -156,22 +133,8 @@
         background: var(--bg);
         z-index: 10;
       }
-
-      .brand {
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .brand-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 999px;
-        background: var(--accent);
-        display: inline-block;
-      }
-
+      .brand { font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+      .brand-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); display: inline-block; }
       .pill {
         font-size: 11px;
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -181,20 +144,9 @@
         padding: 3px 9px;
         border-radius: 999px;
       }
-      .pill-btn {
-        cursor: pointer;
-        transition: background 0.15s, border-color 0.15s;
-      }
-      .pill-btn:hover {
-        background: var(--hover);
-        border-color: var(--border-strong);
-      }
-
-      .controls {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
+      .pill-btn { cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+      .pill-btn:hover { background: var(--hover); border-color: var(--border-strong); }
+      .controls { display: flex; align-items: center; gap: 8px; }
 
       button {
         cursor: pointer;
@@ -211,28 +163,13 @@
         align-items: center;
         gap: 5px;
       }
-      button:hover:not(:disabled) {
-        background: var(--hover);
-        border-color: var(--border-strong);
-      }
+      button:hover:not(:disabled) { background: var(--hover); border-color: var(--border-strong); }
       button:active:not(:disabled) { transform: translateY(1px); }
       button:disabled { opacity: 0.35; cursor: not-allowed; }
-      button.primary {
-        background: var(--cta-bg);
-        color: var(--cta-fg);
-        border-color: transparent;
-      }
+      button.primary { background: var(--cta-bg); color: var(--cta-fg); border-color: transparent; }
       button.primary:hover:not(:disabled) { opacity: 0.88; background: var(--cta-bg); }
-      button.chip {
-        font-size: 11.5px;
-        padding: 5px 11px;
-        border-radius: 999px;
-      }
-      button.chip.active {
-        background: var(--cta-bg);
-        color: var(--cta-fg);
-        border-color: transparent;
-      }
+      button.chip { font-size: 11.5px; padding: 5px 11px; border-radius: 999px; }
+      button.chip.active { background: var(--cta-bg); color: var(--cta-fg); border-color: transparent; }
 
       /* Main stage */
       main {
@@ -243,13 +180,7 @@
         padding: 24px 28px;
         overflow-y: auto;
       }
-
-      .slide {
-        display: none;
-        width: 100%;
-        max-width: 980px;
-        animation: fadeIn 0.22s ease;
-      }
+      .slide { display: none; width: 100%; max-width: 980px; animation: fadeIn 0.22s ease; }
       .slide.wide { max-width: 1140px; }
       .slide.active { display: block; }
 
@@ -287,20 +218,10 @@
         font-weight: 750;
         margin-bottom: 10px;
       }
-      .lead {
-        font-size: 15.5px;
-        line-height: 1.58;
-        color: var(--muted);
-        max-width: 70ch;
-      }
+      .lead { font-size: 15.5px; line-height: 1.58; color: var(--muted); max-width: 70ch; }
 
       /* Tags */
-      .hero-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 22px;
-      }
+      .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
       .tag {
         font-size: 12px;
         font-weight: 600;
@@ -319,24 +240,10 @@
       .tag.err { color: var(--err); background: var(--err-bg); border-color: var(--err-border); }
 
       /* Grids & cards */
-      .grid-2 {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-        gap: 14px;
-        margin-top: 18px;
-      }
-      .grid-3 {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 14px;
-        margin-top: 18px;
-      }
-      .grid-4 {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-        gap: 12px;
-        margin-top: 18px;
-      }
+      .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-top: 16px; }
+      .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 16px; }
+      .split-2 { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 14px; align-items: stretch; }
+      @media (max-width: 820px) { .split-2 { grid-template-columns: 1fr; } }
 
       .card {
         border: 1px solid var(--border);
@@ -351,7 +258,6 @@
       .card.accent-node { border-top: 3px solid var(--node); }
       .card.accent-js { border-top: 3px solid var(--js); }
       .card.accent-err { border-top: 3px solid var(--err); }
-
       .card h3 { font-size: 15px; font-weight: 650; }
       .card p, .card li { font-size: 13.5px; line-height: 1.55; color: var(--muted); }
       .card strong { color: var(--fg); }
@@ -368,13 +274,7 @@
       .phase-num.node { color: var(--node); }
 
       /* Lists */
-      ul.clean {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-        margin-top: 16px;
-      }
+      ul.clean { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-top: 14px; }
       ul.clean li {
         border: 1px solid var(--border);
         background: var(--surface);
@@ -417,7 +317,7 @@
       }
 
       pre.code-block {
-        margin-top: 12px;
+        margin-top: 10px;
         padding: 14px 16px;
         border-radius: 10px;
         border: 1px solid var(--code-border);
@@ -441,15 +341,8 @@
       .tok-str { color: #4ade80; }
       .tok-num { color: #fbbf24; }
       .tok-cmt { color: #6b7280; font-style: italic; }
-      .tok-err {
-        text-decoration: wavy underline #ef4444;
-        text-underline-offset: 3px;
-      }
-      .tok-ghost {
-        opacity: 0.16;
-        text-decoration: line-through;
-        transition: opacity 0.25s ease;
-      }
+      .tok-err { text-decoration: wavy underline #ef4444; text-underline-offset: 3px; }
+      .tok-ghost { opacity: 0.16; text-decoration: line-through; }
 
       /* Callouts */
       .callout {
@@ -462,23 +355,12 @@
         background: var(--warn-bg);
         color: var(--warn-fg);
       }
-      .callout.ok {
-        border-color: var(--ok-border);
-        background: var(--ok-bg);
-        color: var(--ok-fg);
-      }
-      .callout.err {
-        border-color: var(--err-border);
-        background: var(--err-bg);
-        color: var(--err);
-      }
-      .callout.ts {
-        border-color: var(--ts-border);
-        background: var(--ts-bg);
-        color: var(--ts);
-      }
+      .callout.ok { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-fg); }
+      .callout.err { border-color: var(--err-border); background: var(--err-bg); color: var(--err); }
+      .callout.ts { border-color: var(--ts-border); background: var(--ts-bg); color: var(--ts); }
+      .callout strong, .card .callout strong { color: inherit; }
 
-      /* Interactive panels */
+      /* Panels */
       .panel {
         border: 1px solid var(--border);
         background: var(--surface);
@@ -496,69 +378,10 @@
         gap: 8px;
         background: var(--surface-2);
       }
-      .panel-body {
-        padding: 16px;
-      }
-      .btn-group {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
+      .panel-body { padding: 16px; }
+      .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
 
-      /* Widget #1: TS Pipeline */
-      .pipeline-steps {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        margin-bottom: 14px;
-      }
-      @media (max-width: 760px) {
-        .pipeline-steps { grid-template-columns: 1fr; }
-      }
-      .pipe-step {
-        text-align: left;
-        padding: 12px 14px;
-        border-radius: 10px;
-        border: 1px solid var(--border);
-        background: var(--bg);
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-        width: 100%;
-      }
-      .pipe-step.active {
-        border-color: var(--accent);
-        background: var(--ts-bg);
-        box-shadow: 0 0 0 1px var(--accent);
-      }
-      .pipe-step .ps-k {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 11px;
-        font-weight: 700;
-        color: var(--accent);
-      }
-      .pipe-step .ps-t {
-        font-size: 13.5px;
-        font-weight: 700;
-        color: var(--fg);
-      }
-      .pipe-step .ps-d {
-        font-size: 12px;
-        color: var(--muted);
-        line-height: 1.4;
-      }
-
-      .split-2 {
-        display: grid;
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: 14px;
-        align-items: stretch;
-      }
-      @media (max-width: 820px) {
-        .split-2 { grid-template-columns: 1fr; }
-      }
-
+      /* Terminal box */
       .terminal-box {
         background: var(--code-bg);
         border: 1px solid var(--code-border);
@@ -572,80 +395,134 @@
         flex-direction: column;
         gap: 6px;
       }
-      .terminal-box strong,
-      .card .terminal-box strong,
-      .callout strong,
-      .card .callout strong {
-        color: inherit;
-      }
+      .terminal-box strong, .card .terminal-box strong { color: inherit; }
       .terminal-box code {
         background: rgba(255, 255, 255, 0.1);
         border-color: rgba(255, 255, 255, 0.18);
         color: #f3f4f6;
       }
       .term-prompt { color: #4ade80; }
-      .term-err { color: #f87171; }
       .term-warn { color: #fbbf24; }
       .term-muted { color: #9ca3af; }
       .term-hl {
-        background: rgba(239, 68, 68, 0.16);
+        background: rgba(239, 68, 68, 0.18);
         border-left: 3px solid #ef4444;
         padding: 6px 10px;
         border-radius: 4px;
         color: #fecaca;
       }
       .term-ok {
-        background: rgba(34, 197, 94, 0.14);
+        background: rgba(34, 197, 94, 0.16);
         border-left: 3px solid #22c55e;
         padding: 6px 10px;
         border-radius: 4px;
         color: #bbf7d0;
       }
 
-      /* Scope rooms diagram */
-      .scope-outer {
+      /* Flow 3 steps (Slide 4) */
+      .flow-3 {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr auto 1fr;
+        gap: 10px;
+        align-items: stretch;
+        margin-bottom: 14px;
+      }
+      .flow-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--subtle);
+      }
+      @media (max-width: 820px) {
+        .flow-3 { grid-template-columns: 1fr; }
+        .flow-arrow { transform: rotate(90deg); }
+      }
+      .flow-card {
+        border: 1px solid var(--border);
+        background: var(--bg);
+        border-radius: 10px;
+        padding: 13px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .flow-card h4 { font-size: 14px; font-weight: 700; }
+      .flow-card p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+      /* Variable Anatomy (Slide 5) */
+      .anatomy-bar {
+        background: var(--code-bg);
+        border: 1px solid var(--code-border);
+        border-radius: 12px;
+        padding: 18px 16px;
+        margin-top: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 12px;
+      }
+      .an-part {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+      .an-code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 20px;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 7px;
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .an-lbl {
+        font-size: 11px;
+        color: #d1d5db;
+        text-align: center;
+        max-width: 125px;
+        line-height: 1.3;
+      }
+
+      /* Scope: One-way polarized glass diagram (Slide 6) */
+      .polar-outer {
         border: 2px dashed var(--ts);
         background: var(--ts-bg);
         border-radius: 12px;
         padding: 14px;
-        margin-top: 10px;
+        margin-top: 8px;
       }
-      .scope-inner {
-        border: 2px solid var(--node);
+      .polar-glass {
+        border: 3px solid var(--fg);
         background: var(--bg);
-        border-radius: 9px;
-        padding: 12px;
+        border-radius: 10px;
+        padding: 13px;
         margin-top: 10px;
+        position: relative;
       }
-      .scope-label {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      .polar-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
         font-size: 11px;
         font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        margin-bottom: 6px;
-        display: block;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        padding: 3px 8px;
+        border-radius: 6px;
+        margin-bottom: 8px;
       }
+      .polar-badge.in { background: var(--ok-bg); color: var(--ok-fg); border: 1px solid var(--ok-border); }
+      .polar-badge.out { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-border); }
 
-      /* Widget #2: Conditionals Simulator */
-      .sim-controls {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
-        align-items: center;
-        margin-bottom: 14px;
-      }
-      .sim-field {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        font-size: 12.5px;
-      }
+      /* Conditionals Simulator (Slide 7) */
+      .sim-controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 14px; }
+      .sim-field { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; }
       .sim-field label { color: var(--muted); font-weight: 600; }
-      .sim-field input[type="range"] { width: 190px; accent-color: var(--accent); }
-
+      .sim-field input[type="range"] { width: 185px; accent-color: var(--accent); }
       .branch-line {
-        padding: 6px 10px;
+        padding: 7px 10px;
         border-radius: 6px;
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
         font-size: 12.5px;
@@ -653,203 +530,117 @@
         border-left: 3px solid transparent;
         transition: background 0.18s, border-color 0.18s, opacity 0.18s;
       }
-      .branch-line.hit {
-        background: rgba(34, 197, 94, 0.16);
-        border-left-color: #22c55e;
-        color: #ffffff;
+      .branch-line.hit { background: rgba(34, 197, 94, 0.18); border-left-color: #22c55e; color: #ffffff; }
+      .branch-line.skip { opacity: 0.45; }
+      .branch-line.bug-hit { background: rgba(245, 158, 11, 0.22); border-left-color: #f59e0b; color: #fef3c7; }
+
+      /* Visual Loop Stepper (Slide 9) */
+      .loop-track {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
       }
-      .branch-line.skip { opacity: 0.48; }
-      .branch-line.bug-hit {
-        background: rgba(245, 158, 11, 0.2);
-        border-left-color: #f59e0b;
-        color: #fef3c7;
+      .lap-pill {
+        flex: 1;
+        min-width: 82px;
+        padding: 8px 10px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        text-align: center;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11.5px;
+        color: var(--muted);
+        transition: all 0.18s ease;
+      }
+      .lap-pill.done {
+        background: var(--ok-bg);
+        border-color: var(--ok-border);
+        color: var(--ok-fg);
+      }
+      .lap-pill.now {
+        background: var(--ts-bg);
+        border-color: var(--ts);
+        color: var(--ts);
+        font-weight: 800;
+        box-shadow: 0 0 0 1px var(--ts);
       }
 
-      /* Widget #3: Interactive Trace Table */
       .trace-code {
         background: var(--code-bg);
         border: 1px solid var(--code-border);
         border-radius: 10px;
         padding: 10px 0;
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 13px;
-        line-height: 1.75;
+        font-size: 13.5px;
+        line-height: 1.8;
         color: var(--code-fg);
       }
-      .trace-line {
-        display: flex;
-        gap: 12px;
-        padding: 1px 14px;
-        border-left: 3px solid transparent;
-        transition: background 0.15s;
-      }
-      .trace-line .ln {
-        color: #6b7280;
-        width: 18px;
-        text-align: right;
-        user-select: none;
-        flex-shrink: 0;
-      }
-      .trace-line.active {
-        background: rgba(59, 130, 246, 0.24);
-        border-left-color: #60a5fa;
-      }
+      .trace-line { display: flex; gap: 12px; padding: 1px 14px; border-left: 3px solid transparent; }
+      .trace-line .ln { color: #6b7280; width: 18px; text-align: right; user-select: none; flex-shrink: 0; }
+      .trace-line.active { background: rgba(59, 130, 246, 0.26); border-left-color: #60a5fa; }
 
-      .mem-boxes {
-        display: flex;
-        flex-wrap: wrap;
+      .big-vars {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
         gap: 10px;
         margin-bottom: 12px;
       }
-      .mem-box {
+      .big-var {
         border: 1px solid var(--border);
         background: var(--bg);
-        border-radius: 9px;
-        padding: 8px 12px;
-        min-width: 105px;
+        border-radius: 10px;
+        padding: 10px 14px;
       }
-      .mem-box .mk {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 11px;
-        color: var(--muted);
-      }
-      .mem-box .mv {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 18px;
-        font-weight: 800;
-        color: var(--accent);
-      }
+      .big-var .vk { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: var(--muted); }
+      .big-var .vv { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 24px; font-weight: 800; color: var(--accent); margin-top: 2px; }
+      .big-var .vd { font-size: 11.5px; color: var(--node); font-weight: 600; margin-top: 2px; }
 
-      table.trace-tbl {
+      table.mini-tbl {
         width: 100%;
         border-collapse: collapse;
         font-size: 12.5px;
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       }
-      table.trace-tbl th, table.trace-tbl td {
-        border: 1px solid var(--border);
-        padding: 6px 9px;
-        text-align: center;
-      }
-      table.trace-tbl th {
-        background: var(--surface-2);
-        color: var(--muted);
-        font-weight: 700;
-      }
-      table.trace-tbl tr.latest td {
-        background: var(--ts-bg);
-        color: var(--fg);
-        font-weight: 700;
-      }
+      table.mini-tbl th, table.mini-tbl td { border: 1px solid var(--border); padding: 6px 8px; text-align: center; }
+      table.mini-tbl th { background: var(--surface-2); color: var(--muted); }
+      table.mini-tbl tr.latest td { background: var(--ts-bg); color: var(--fg); font-weight: 700; }
 
-      /* Consigna 12 exercises grid */
-      .ex-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 12px;
-        margin-top: 14px;
-      }
-      .ex-col {
-        border: 1px solid var(--border);
-        background: var(--surface);
-        border-radius: 11px;
-        padding: 14px;
-      }
-      .ex-col h3 {
-        font-size: 13px;
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        color: var(--accent);
-        margin-bottom: 9px;
-      }
-      .ex-col ol {
-        padding-left: 18px;
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        font-size: 12.5px;
-        line-height: 1.45;
-        color: var(--muted);
-      }
+      /* Consigna grid */
+      .ex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 14px; }
+      .ex-col { border: 1px solid var(--border); background: var(--surface); border-radius: 11px; padding: 14px; }
+      .ex-col h3 { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); margin-bottom: 9px; }
+      .ex-col ol { padding-left: 18px; display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
       .ex-col ol strong { color: var(--fg); }
 
-      /* Overview modal */
+      /* Modal */
       .modal-backdrop {
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.6);
-        backdrop-filter: blur(4px);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-        z-index: 50;
+        position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px);
+        display: none; align-items: center; justify-content: center; padding: 24px; z-index: 50;
       }
       .modal-backdrop.open { display: flex; }
       .modal {
-        width: 100%;
-        max-width: 740px;
-        max-height: 82vh;
-        overflow-y: auto;
-        background: var(--bg);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 20px;
+        width: 100%; max-width: 740px; max-height: 82vh; overflow-y: auto;
+        background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
       }
-      .modal-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 14px;
-      }
-      .modal-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-        gap: 10px;
-      }
+      .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+      .modal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
       .slide-thumb {
-        text-align: left;
-        padding: 12px;
-        border-radius: 9px;
-        border: 1px solid var(--border);
-        background: var(--surface);
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
+        text-align: left; padding: 12px; border-radius: 9px; border: 1px solid var(--border);
+        background: var(--surface); display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
       }
-      .slide-thumb.current {
-        border-color: var(--accent);
-        box-shadow: 0 0 0 1px var(--accent);
-      }
-      .slide-thumb .st-num {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 11px;
-        color: var(--accent);
-        font-weight: 700;
-      }
-      .slide-thumb .st-title {
-        font-size: 13px;
-        font-weight: 600;
-        color: var(--fg);
-      }
+      .slide-thumb.current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+      .slide-thumb .st-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--accent); font-weight: 700; }
+      .slide-thumb .st-title { font-size: 13px; font-weight: 600; color: var(--fg); }
 
       /* Footer */
       footer {
-        height: 52px;
-        border-top: 1px solid var(--border);
-        padding: 0 20px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        font-size: 12px;
-        color: var(--subtle);
-        flex-shrink: 0;
-        background: var(--bg);
+        height: 52px; border-top: 1px solid var(--border); padding: 0 20px;
+        display: flex; align-items: center; justify-content: space-between;
+        font-size: 12px; color: var(--subtle); flex-shrink: 0; background: var(--bg);
       }
-      @media (max-width: 640px) {
-        .shortcuts-hint { display: none; }
-        main { padding: 16px; }
-      }
+      @media (max-width: 640px) { .shortcuts-hint { display: none; } main { padding: 16px; } }
     </style>
   </head>
   <body>
@@ -859,7 +650,7 @@
       <div class="brand">
         <span class="brand-dot"></span>
         <span>WTDev · Semana 1</span>
-        <button id="counterBtn" type="button" class="pill pill-btn" title="Abrir índice (G)">1 / 14</button>
+        <button id="counterBtn" type="button" class="pill pill-btn" title="Abrir índice (G)">1 / 13</button>
       </div>
       <div class="controls">
         <button id="themeBtn" type="button" title="Cambiar tema (T)">OLED</button>
@@ -873,53 +664,18 @@
         <p class="eyebrow">Fase 1 · Lógica Pura en TypeScript</p>
         <h1>TypeScript desde cero:<br />fundamentos y lógica.</h1>
         <p class="lead">
-          Hoy dejamos atrás la caja negra: auditamos sus primeros Pull Requests como en un equipo real, entendemos qué hace tu computadora cuando corrés <code>node archivo.ts</code> y construimos la base de lógica que sostiene las próximas 11 semanas.
+          Arrancamos a programar de verdad: entendemos qué es TypeScript, cómo ejecutar archivos <code>.ts</code> desde la terminal y dominamos variables, tipos, condicionales y bucles para resolver tus primeros 12 ejercicios.
         </p>
         <div class="hero-tags">
-          <span class="tag ts">Viernes (2 hs) · Auditoría + Teoría</span>
-          <span class="tag node">Domingo (2 hs) · Laboratorio en Vivo</span>
-          <span class="tag js">Node.js LTS · Type Stripping</span>
+          <span class="tag ts">TypeScript + Node.js LTS</span>
+          <span class="tag node">Variables, Tipos, if/else, for/while</span>
           <span class="tag err">Regla: Cero <code>any</code> · Sin funciones aún</span>
         </div>
       </section>
 
-      <!-- SLIDE 2: CODE REVIEW REAL (PRs CLASE 0) -->
-      <section class="slide" data-title="Viernes · Code Review Real">
-        <p class="eyebrow err">Viernes · Bloque 1 · Revisión de Entregas</p>
-        <h2>Tu primera Code Review de verdad</h2>
-        <p class="lead">
-          En la industria, que algo "se vea lindo" no alcanza para entrar a <code>main</code>. Todo Pull Request pasa por revisión línea por línea.
-        </p>
-        <div class="grid-4">
-          <div class="card accent-err">
-            <span class="phase-num err">Paso 01</span>
-            <h3>Defensa en <code>Files changed</code></h3>
-            <p>Te señalamos 3 líneas de tu código y explicás qué hacen con tus palabras. Si no sabés por qué están ahí, esa entrega vale <strong>0</strong>.</p>
-          </div>
-          <div class="card accent-js">
-            <span class="phase-num">Paso 02</span>
-            <h3><code>Request Changes</code></h3>
-            <p>Dejamos comentarios técnicos reales (semántica, <code>box-sizing</code>, <code>alt</code>, mensajes de commit) antes de aprobar.</p>
-          </div>
-          <div class="card accent-ts">
-            <span class="phase-num">Paso 03</span>
-            <h3>Fix en vivo (sin IA)</h3>
-            <p>Corregís en VS Code y subís un nuevo commit desde la terminal a la misma rama. El PR se actualiza solo.</p>
-          </div>
-          <div class="card accent-node">
-            <span class="phase-num node">Paso 04</span>
-            <h3>Approve &amp; Merge</h3>
-            <p>Con el check verde y las observaciones resueltas, mergeamos a <code>main</code> y sincronizamos el Fork.</p>
-          </div>
-        </div>
-        <div class="callout">
-          <strong>Dato real del rubro:</strong> te van a pedir cambios en PRs toda tu carrera. El primer filtro no es saberlo todo hoy, sino cómo reaccionás cuando te corrigen el código.
-        </div>
-      </section>
-
-      <!-- SLIDE 3: TERMINAL PARA NODE Y TYPESCRIPT -->
-      <section class="slide wide" data-title="Viernes · Terminal TS & Stack Trace">
-        <p class="eyebrow">Viernes · Bloque 2 · Terminal orientada a Node y TS</p>
+      <!-- SLIDE 2: TERMINAL PARA NODE Y TYPESCRIPT -->
+      <section class="slide wide" data-title="Terminal · Ejecutar .ts y Errores">
+        <p class="eyebrow">Bloque 1 · Terminal para TypeScript</p>
         <h2>Ejecutar <code>.ts</code> y leer errores sin entrar en pánico</h2>
         <div class="split-2" style="margin-top: 16px;">
           <div class="card">
@@ -938,7 +694,7 @@ ls</code></pre>
           </div>
 
           <div class="card">
-            <h3>Cómo leer un Stack Trace en 3 datos</h3>
+            <h3>Cómo leer un error (Stack Trace) en 3 datos</h3>
             <p>Cuando Node explota, leé <strong>de arriba hacia abajo</strong>:</p>
             <div class="terminal-box" style="margin-top: 8px;">
               <div><span class="term-prompt">$</span> node demo.ts</div>
@@ -955,9 +711,9 @@ ls</code></pre>
         </div>
       </section>
 
-      <!-- SLIDE 4: ¿QUÉ ES TYPESCRIPT, DÓNDE SE USA Y PARA QUÉ SIRVE? -->
+      <!-- SLIDE 3: ¿QUÉ ES TYPESCRIPT? -->
       <section class="slide wide" data-title="Teoría · ¿Qué es TypeScript?">
-        <p class="eyebrow">Bloque 3 · Introducción a TypeScript</p>
+        <p class="eyebrow">Bloque 2 · Introducción a TypeScript</p>
         <h2>¿Qué es TypeScript, dónde se usa y para qué sirve?</h2>
         <p class="lead">
           <strong>TypeScript (TS)</strong> es JavaScript con <strong>tipado estático</strong>: el mismo lenguaje que mueve la web, pero con un verificador que te avisa errores <em>antes</em> de ejecutar el programa.
@@ -966,8 +722,8 @@ ls</code></pre>
         <div class="grid-3">
           <div class="card accent-ts">
             <span class="phase-num">01 · Qué es</span>
-            <h3>JavaScript con cinturón de seguridad</h3>
-            <p>Creado por Microsoft sobre JavaScript. Le suma <strong>etiquetas de tipo</strong> (<code>string</code>, <code>number</code>, <code>boolean</code>) para dejar claro qué dato guarda cada variable.</p>
+            <h3>JavaScript con corrector en vivo</h3>
+            <p>Creado por Microsoft sobre JavaScript. Le suma <strong>etiquetas de tipo</strong> (<code>string</code>, <code>number</code>, <code>boolean</code>) para decir qué dato guarda cada variable.</p>
             <p>JS es escribir sin corrector; TS es escribir con <strong>corrector en vivo en VS Code</strong>.</p>
           </div>
 
@@ -990,7 +746,7 @@ ls</code></pre>
 
         <div class="grid-2" style="margin-top: 14px;">
           <div class="card" style="padding: 12px 14px;">
-            <span class="phase-num err">JavaScript (sin red de seguridad)</span>
+            <span class="phase-num err">JavaScript (sin aviso previo)</span>
             <pre class="code-block" style="margin-top: 6px;"><code><span class="tok-kw">let</span> precio = <span class="tok-num">1500</span>;
 precio = <span class="tok-str">"mil quinientos"</span>; <span class="tok-cmt">// JS no avisa nada</span>
 console.log(precio * <span class="tok-num">2</span>);  <span class="tok-cmt">// Explota recién al correr: NaN</span></code></pre>
@@ -1004,150 +760,186 @@ console.log(precio * <span class="tok-num">2</span>);  <span class="tok-cmt">// 
         </div>
       </section>
 
-      <!-- SLIDE 5: INTERACTIVO #1 — CÓMO FUNCIONA TS (VS CODE vs NODE vs V8) -->
-      <section class="slide wide" data-title="Interactivo · Cómo funciona TS (VS Code vs Node)">
-        <p class="eyebrow">Viernes · Bloque 3 · Interactivo #1</p>
-        <h2>Qué pasa en tu PC cuando corrés TypeScript</h2>
+      <!-- SLIDE 4: CÓMO CORRE TYPESCRIPT EN TU PC (SIMPLIFICADO) -->
+      <section class="slide wide" data-title="Interactivo · VS Code vs Node">
+        <p class="eyebrow">Bloque 2 · Cómo corre tu archivo .ts</p>
+        <h2>Dos roles distintos: VS Code chequea · Node ejecuta</h2>
         <p class="lead">
-          Tu procesador solo entiende ceros y unos. Tocá cada etapa del pipeline y alterná entre código válido y código con error de tipo para ver qué hace <strong>VS Code</strong> y qué hace <strong>Node.js</strong>.
+          Tu PC no entiende TypeScript directamente: solo ejecuta JavaScript. Por eso al programar intervienen <strong>dos herramientas</strong> en este orden:
         </p>
 
         <div class="panel">
           <div class="panel-bar">
+            <strong style="font-size: 13px;">Probá qué pasa en los 2 casos:</strong>
             <div class="btn-group">
-              <button id="amValidBtn" type="button" class="chip active">Ejemplo 1: Código válido</button>
-              <button id="amErrBtn" type="button" class="chip">Ejemplo 2: Error de tipo en vivo</button>
+              <button id="tsOkBtn" type="button" class="chip active">Caso A: Código correcto</button>
+              <button id="tsErrBtn" type="button" class="chip">Caso B: Ignorás un error rojo</button>
             </div>
-            <span class="pill">Hacé clic en las 3 etapas ↓</span>
           </div>
           <div class="panel-body">
-            <div class="pipeline-steps">
-              <button type="button" class="pipe-step active" data-am-stage="0">
-                <span class="ps-k">ETAPA 1 · AL ESCRIBIR</span>
-                <span class="ps-t">VS Code (<code>tsserver</code>)</span>
-                <span class="ps-d">Analiza tus tipos en vivo sin ejecutar el archivo.</span>
-              </button>
-              <button type="button" class="pipe-step" data-am-stage="1">
-                <span class="ps-k">ETAPA 2 · AL CORRER NODE</span>
-                <span class="ps-t">Node.js (Type Stripping)</span>
-                <span class="ps-d">Borra las etiquetas de tipo al vuelo y deja JS puro.</span>
-              </button>
-              <button type="button" class="pipe-step" data-am-stage="2">
-                <span class="ps-k">ETAPA 3 · EN TU CPU</span>
-                <span class="ps-t">Motor V8 → Procesador</span>
-                <span class="ps-d">Traduce el JS puro a código máquina y lo ejecuta.</span>
-              </button>
+            <div class="flow-3">
+              <div class="flow-card">
+                <span class="phase-num">1. En VS Code</span>
+                <h4>Chequea tus tipos</h4>
+                <p id="flowStep1"></p>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-card">
+                <span class="phase-num node">2. En la terminal (Node)</span>
+                <h4>Borra los tipos</h4>
+                <p id="flowStep2"></p>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-card">
+                <span class="phase-num">3. Resultado</span>
+                <h4>Corre el JS puro</h4>
+                <p id="flowStep3"></p>
+              </div>
             </div>
 
             <div class="split-2">
               <div>
-                <div style="font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px;" id="amCodeTitle">Archivo en tu editor (demo.ts)</div>
-                <pre class="code-block" style="margin-top: 0;" id="amCodeView"></pre>
+                <div style="font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px;">Lo que escribís en VS Code (<code>demo.ts</code>)</div>
+                <pre class="code-block" style="margin-top: 0;" id="tsSimpleCode"></pre>
               </div>
-              <div class="terminal-box" id="amOutputBox"></div>
+              <div class="terminal-box" id="tsSimpleOut"></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 5: VARIABLES, ASIGNACIÓN Y TIPOS PRIMITIVOS -->
-      <section class="slide wide" data-title="Viernes · Variables y Primitivos">
-        <p class="eyebrow">Viernes · Bloque 3 · Teoría I</p>
-        <h2>Variables, asignación (<code>=</code>) y tipos primitivos</h2>
-        <div class="grid-2">
-          <div class="card accent-ts">
-            <h3><code>const</code> vs. <code>let</code> (y prohibido <code>var</code>)</h3>
-            <p>Una variable es un <strong>nombre etiquetado</strong> que apunta a un dato en memoria RAM.</p>
-            <p>• <strong><code>const</code> (por defecto siempre):</strong> no se puede reasignar después de crearla.</p>
-            <p>• <strong><code>let</code> (solo si cambia):</strong> contadores, acumuladores, puntajes.</p>
-            <div class="callout" style="margin-top: 8px;">
-              <strong><code>=</code> NO es igualdad matemática:</strong> es <strong>asignación</strong>. Evalúa la derecha y guarda el resultado a la izquierda. Por eso <code>suma = suma + 1</code> (o <code>suma += 1</code> / <code>suma++</code>) es totalmente válido.
-            </div>
-          </div>
+      <!-- SLIDE 5: VARIABLES Y TIPOS PRIMITIVOS (REHECHA CLARA Y VISUAL) -->
+      <section class="slide wide" data-title="Teoría · Variables y Tipos">
+        <p class="eyebrow">Bloque 3 · Variables y Tipos Básicos</p>
+        <h2>Anatomía de una variable en TypeScript</h2>
+        <p class="lead">
+          Una <strong>variable</strong> es una caja con nombre donde guardás un dato en memoria para usarlo después. Así se lee cada pieza de una línea en TypeScript:
+        </p>
 
+        <div class="anatomy-bar">
+          <div class="an-part">
+            <span class="an-code tok-kw">const</span>
+            <span class="an-lbl"><strong>Caja sellada</strong> (no cambia). Si cambia, usás <code>let</code>.</span>
+          </div>
+          <div class="an-part">
+            <span class="an-code" style="color: #f3f4f6;">edad</span>
+            <span class="an-lbl"><strong>Nombre</strong> de la caja (claro y descriptivo).</span>
+          </div>
+          <div class="an-part">
+            <span class="an-code tok-type">: number</span>
+            <span class="an-lbl"><strong>Tipo permitido</strong> (solo acepta números).</span>
+          </div>
+          <div class="an-part">
+            <span class="an-code" style="color: #f3f4f6;">=</span>
+            <span class="an-lbl"><strong>Guardar adentro</strong> (asignación, no igualdad).</span>
+          </div>
+          <div class="an-part">
+            <span class="an-code tok-num">25</span>
+            <span class="an-lbl"><strong>Valor real</strong> guardado en la caja.</span>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top: 14px;">
           <div class="card accent-node">
-            <h3>Tipos explícitos de Semana 1 (cero <code>any</code>)</h3>
-            <pre class="code-block" style="margin-top: 6px;"><code><span class="tok-kw">const</span> nombre: <span class="tok-type">string</span> = <span class="tok-str">"Lucía"</span>;
-<span class="tok-kw">const</span> edad: <span class="tok-type">number</span> = <span class="tok-num">24</span>;
-<span class="tok-kw">const</span> esSocio: <span class="tok-type">boolean</span> = <span class="tok-kw">true</span>;
-
-<span class="tok-cmt">// Union literal (Ej. 2: solo permite estos 4 textos)</span>
-<span class="tok-kw">const</span> operador: <span class="tok-str">'+'</span> | <span class="tok-str">'-'</span> | <span class="tok-str">'*'</span> | <span class="tok-str">'/'</span> = <span class="tok-str">'+'</span>;
-
-<span class="tok-cmt">// Template string con comillas invertidas (`)</span>
-console.log(<span class="tok-str">`Hola ${nombre}, tenés ${edad} años`</span>);</code></pre>
-            <p style="margin-top: 6px;">Usar <code>any</code> apaga TypeScript. En este curso está <strong>prohibido</strong>.</p>
+            <h3><code>string</code> (Texto)</h3>
+            <p>Siempre entre comillas (<code>"..."</code> o backticks <code>`...`</code> para meter variables).</p>
+            <pre class="code-block" style="margin-top: 4px;"><code><span class="tok-kw">const</span> nombre: <span class="tok-type">string</span> = <span class="tok-str">"Lucía"</span>;
+<span class="tok-kw">const</span> saludo: <span class="tok-type">string</span> = <span class="tok-str">`Hola ${nombre}`</span>;</code></pre>
           </div>
+          <div class="card accent-js">
+            <h3><code>number</code> (Números)</h3>
+            <p>Enteros, negativos o decimales (con punto, no coma).</p>
+            <pre class="code-block" style="margin-top: 4px;"><code><span class="tok-kw">let</span> puntos: <span class="tok-type">number</span> = <span class="tok-num">10</span>;
+puntos = puntos + <span class="tok-num">5</span>; <span class="tok-cmt">// ahora vale 15</span></code></pre>
+          </div>
+          <div class="card accent-ts">
+            <h3><code>boolean</code> (Sí / No)</h3>
+            <p>Solo dos valores posibles: <code>true</code> o <code>false</code>. Clave para decisiones.</p>
+            <pre class="code-block" style="margin-top: 4px;"><code><span class="tok-kw">const</span> esSocio: <span class="tok-type">boolean</span> = <span class="tok-kw">true</span>;
+<span class="tok-kw">const</span> tieneDeuda: <span class="tok-type">boolean</span> = <span class="tok-kw">false</span>;</code></pre>
+          </div>
+        </div>
+
+        <div class="callout ts">
+          <strong>Reglas del curso:</strong> usá <code>const</code> por defecto (y <code>let</code> solo cuando el valor cambia; nunca <code>var</code>), <strong>cero <code>any</code></strong>, y para el Ej. 2 podés limitar textos exactos así: <code>const op: '+' | '-' | '*' | '/' = '+';</code>
         </div>
       </section>
 
-      <!-- SLIDE 6: NULL vs UNDEFINED y SCOPE -->
-      <section class="slide wide" data-title="Viernes · null/undefined y Scope">
-        <p class="eyebrow">Viernes · Bloque 3 · Diccionario de la Industria</p>
-        <h2><code>null</code> vs. <code>undefined</code> y Scope (<code>{ }</code>)</h2>
+      <!-- SLIDE 6: NULL vs UNDEFINED y SCOPE (VIDRIO POLARIZADO) -->
+      <section class="slide wide" data-title="Teoría · null/undefined y Scope">
+        <p class="eyebrow">Bloque 3 · Diccionario de la Industria</p>
+        <h2><code>null</code> vs. <code>undefined</code> y Scope (vidrio polarizado)</h2>
         <div class="grid-2">
           <div class="card accent-js">
             <h3><code>null</code> vs. <code>undefined</code></h3>
-            <p>Ambos representan ausencia de valor, pero con distinto significado:</p>
-            <ul class="clean" style="margin-top: 8px;">
+            <p>Ambos significan "no hay valor", pero por motivos distintos:</p>
+            <ul class="clean" style="margin-top: 6px;">
               <li>
                 <span class="num-badge">U</span>
-                <span><strong><code>undefined</code> (no asignado):</strong> la variable existe, pero todavía nadie le guardó un dato.</span>
+                <span><strong><code>undefined</code>:</strong> creaste la caja pero <strong>todavía no metiste nada</strong> adentro.</span>
               </li>
               <li>
                 <span class="num-badge">N</span>
-                <span><strong><code>null</code> (vacío intencional):</strong> el programador decidió explícitamente que ahí no hay dato todavía.</span>
+                <span><strong><code>null</code>:</strong> decidiste <strong>a propósito</strong> dejarla vacía (ej. "todavía no hay ganador").</span>
               </li>
             </ul>
-            <pre class="code-block" style="margin-top: 10px;"><code><span class="tok-kw">let</span> premio: <span class="tok-type">string</span> | <span class="tok-type">undefined</span>;          <span class="tok-cmt">// undefined</span>
-<span class="tok-kw">let</span> descuento: <span class="tok-type">number</span> | <span class="tok-type">null</span> = <span class="tok-kw">null</span>;     <span class="tok-cmt">// vacío a propósito</span></code></pre>
+            <pre class="code-block" style="margin-top: 10px;"><code><span class="tok-kw">let</span> premio: <span class="tok-type">string</span> | <span class="tok-type">undefined</span>;        <span class="tok-cmt">// sin asignar</span>
+<span class="tok-kw">let</span> ganador: <span class="tok-type">string</span> | <span class="tok-type">null</span> = <span class="tok-kw">null</span>;     <span class="tok-cmt">// vacío a propósito</span></code></pre>
           </div>
 
           <div class="card accent-ts">
-            <h3>Scope: cada <code>{ }</code> es una habitación</h3>
-            <p>Las variables declaradas adentro de llaves <code>{ }</code> nacen ahí y <strong>mueren al cerrar la llave</strong>.</p>
-            <div class="scope-outer">
-              <span class="scope-label" style="color: var(--ts);">Scope Exterior (visible adentro y afuera)</span>
-              <code>const nota: number = 8;</code><br />
-              <code>let estado: string = "Desaprobado";</code>
-              <div class="scope-inner">
-                <span class="scope-label" style="color: var(--node);">Scope Interior del if { ... }</span>
-                <code>const bonus: number = 1;</code> <span style="font-size: 12px; color: var(--muted);">← solo existe acá</span><br />
-                <code>estado = "Aprobado";</code> <span style="font-size: 12px; color: var(--node);">✓ puede leer/cambiar lo de afuera</span>
+            <h3>Scope: habitación con vidrio polarizado <code>{ }</code></h3>
+            <p>Cada bloque de llaves <code>{ ... }</code> funciona como un <strong>espejo de un solo lado</strong>:</p>
+            <div class="polar-outer">
+              <div style="font-size: 12px; font-weight: 700; color: var(--ts); margin-bottom: 4px;">AFUERA de la habitación</div>
+              <code>const nota: number = 8;</code> · <code>let estado: string = "";</code>
+
+              <div class="polar-glass">
+                <span class="polar-badge in">👁️ DESDE ADENTRO: ves y usás lo de afuera (✓)</span>
+                <div style="font-size: 12.5px; line-height: 1.7;">
+                  <code>if (nota &gt;= 7) {</code><br />
+                  &nbsp;&nbsp;<code>const secreto: string = "Bien";</code><br />
+                  &nbsp;&nbsp;<code>estado = "Aprobado";</code> <span style="color: var(--node); font-size: 12px;">✓ lee <code>nota</code> y cambia <code>estado</code></span><br />
+                  <code>}</code>
+                </div>
               </div>
-              <div style="margin-top: 8px; font-size: 12px; color: var(--err);">
-                ✗ Afuera: <code>console.log(bonus)</code> → Error (<code>bonus</code> ya murió).
+
+              <div style="margin-top: 10px;">
+                <span class="polar-badge out">🚫 DESDE AFUERA: vidrio oscuro, NO ves adentro (✗)</span>
+                <div style="font-size: 12.5px; color: var(--err);">
+                  <code>console.log(secreto);</code> → Error: <code>secreto</code> solo existía adentro de <code>{ }</code>.
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 7: INTERACTIVO #2 — OPERADORES Y CONDICIONALES -->
+      <!-- SLIDE 7: INTERACTIVO #2 — OPERADORES Y CONDICIONALES (DESAFÍO DE LECTURA) -->
       <section class="slide wide" data-title="Interactivo · Operadores e if/else">
-        <p class="eyebrow">Viernes · Bloque 4 · Interactivo #2</p>
-        <h2>Operadores (<code>%</code>, <code>===</code>, <code>&&</code>, <code>||</code>) y el orden del <code>if / else if</code></h2>
+        <p class="eyebrow">Bloque 4 · Operadores y Condicionales</p>
+        <h2>Operadores y desafío en vivo: ¿qué está mal en este <code>if</code>?</h2>
         <div class="grid-3" style="margin-top: 10px;">
-          <div class="card" style="padding: 12px 14px;">
+          <div class="card" style="padding: 11px 14px;">
             <h3>Módulo <code>%</code></h3>
             <p>Devuelve el <strong>resto</strong> de la división. <code>10 % 2 === 0</code> (par), <code>15 % 3 === 0</code> (múltiplo de 3).</p>
           </div>
-          <div class="card" style="padding: 12px 14px;">
+          <div class="card" style="padding: 11px 14px;">
             <h3>Siempre <code>===</code> y <code>!==</code></h3>
             <p>Compara <strong>valor y tipo</strong>. Prohibido <code>==</code> (hace conversiones raras en JS).</p>
           </div>
-          <div class="card" style="padding: 12px 14px;">
+          <div class="card" style="padding: 11px 14px;">
             <h3>Lógicos: <code>&&</code> · <code>||</code> · <code>!</code></h3>
-            <p><code>&&</code>: ambos <code>true</code>. <code>||</code>: al menos uno <code>true</code>. <code>!</code>: invierte.</p>
+            <p><code>&&</code> (y): ambos <code>true</code>. <code>||</code> (o): al menos uno <code>true</code>. <code>!</code> (no): invierte.</p>
           </div>
         </div>
 
         <div class="panel">
           <div class="panel-bar">
-            <strong style="font-size: 13px;">Simulador en vivo · Descuento de comercio (Ej. 5)</strong>
+            <strong style="font-size: 13px;">Leé el código: si compra $25.000 y ES socio, debería tener 20 %… ¿por qué da 15 %?</strong>
             <div class="btn-group">
-              <button id="ordBugBtn" type="button" class="chip active">Ver trampa (orden mal)</button>
-              <button id="ordFixBtn" type="button" class="chip">Ver corregido (más específico primero)</button>
+              <button id="ordBugBtn" type="button" class="chip active">Código actual (con error)</button>
+              <button id="ordFixBtn" type="button" class="chip">Aplicar corrección</button>
             </div>
           </div>
           <div class="panel-body">
@@ -1161,8 +953,8 @@ console.log(<span class="tok-str">`Hola ${nombre}, tenés ${edad} años`</span>)
                 <button id="socioToggle" type="button" class="chip active">esSocio = true</button>
               </div>
               <div class="sim-field" style="margin-left: auto;">
-                <label>Resultado en consola</label>
-                <span id="simResultBadge" class="tag js">Descuento: 15% · Total: $21.250</span>
+                <label>Salida actual</label>
+                <span id="simResultBadge" class="tag err">Descuento: 15% · Total: $21.250</span>
               </div>
             </div>
 
@@ -1172,14 +964,14 @@ console.log(<span class="tok-str">`Hola ${nombre}, tenés ${edad} años`</span>)
         </div>
       </section>
 
-      <!-- SLIDE 8: BUCLES (for vs while) Y 3 PATRONES CLAVE -->
-      <section class="slide wide" data-title="Viernes · Bucles y Patrones">
-        <p class="eyebrow">Viernes · Bloque 4 · Teoría II</p>
+      <!-- SLIDE 8: BUCLES (for vs while) Y 3 PATRONES -->
+      <section class="slide wide" data-title="Teoría · Bucles for y while">
+        <p class="eyebrow">Bloque 4 · Repetición (Bucles)</p>
         <h2>Bucles (<code>for</code> vs. <code>while</code>) y 3 patrones clave</h2>
         <div class="grid-2">
           <div class="card accent-ts">
             <h3><code>for</code> — Sabés cuántas vueltas dar</h3>
-            <pre class="code-block" style="margin-top: 6px;"><code><span class="tok-cmt">// 1. inicio | 2. condición | 3. avance</span>
+            <pre class="code-block" style="margin-top: 6px;"><code><span class="tok-cmt">// 1. inicio | 2. mientras sea true | 3. avance</span>
 <span class="tok-kw">for</span> (<span class="tok-kw">let</span> i: <span class="tok-type">number</span> = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">10</span>; i++) {
   console.log(<span class="tok-str">`7 x ${i} = ${7 * i}`</span>);
 }</code></pre>
@@ -1193,7 +985,7 @@ console.log(<span class="tok-str">`Hola ${nombre}, tenés ${edad} años`</span>)
   console.log(cuenta);
   cuenta--; <span class="tok-cmt">// ¡SIN ESTO = bucle infinito!</span>
 }</code></pre>
-            <p style="margin-top: 6px;">Si olvidás actualizar la condición, frenás el programa con <code>Ctrl + C</code>.</p>
+            <p style="margin-top: 6px;">Si olvidás actualizar la variable, frenás el programa con <code>Ctrl + C</code>.</p>
           </div>
         </div>
 
@@ -1201,7 +993,7 @@ console.log(<span class="tok-str">`Hola ${nombre}, tenés ${edad} años`</span>)
           <div class="card">
             <span class="phase-num">Patrón 1</span>
             <h3>Anidamiento</h3>
-            <p>Podés poner un <code>if</code> adentro de un <code>for</code> para filtrar solo pares o evaluar FizzBuzz en cada vuelta.</p>
+            <p>Podés meter un <code>if</code> adentro de un <code>for</code> para filtrar solo pares o resolver FizzBuzz en cada vuelta.</p>
           </div>
           <div class="card">
             <span class="phase-num">Patrón 2</span>
@@ -1216,93 +1008,82 @@ console.log(<span class="tok-str">`Hola ${nombre}, tenés ${edad} años`</span>)
         </div>
       </section>
 
-      <!-- SLIDE 9: INTERACTIVO #3 — TRACE TABLE PASO A PASO -->
-      <section class="slide wide" data-title="Interactivo · Trace Table">
-        <p class="eyebrow">Viernes · Bloque 4 · Interactivo #3</p>
-        <h2>Trace Table: simulá la computadora paso a paso</h2>
+      <!-- SLIDE 9: INTERACTIVO #3 — CÓMO CORRE UN BUCLE POR DENTRO (GRÁFICO) -->
+      <section class="slide wide" data-title="Interactivo · Bucle Paso a Paso">
+        <p class="eyebrow">Bloque 4 · Visualizador de Bucles</p>
+        <h2>Mirá cómo da vueltas un bucle por dentro</h2>
         <p class="lead">
-          Antes de correr un bucle a ciegas, seguí cada línea en tu cabeza. Usá los controles para avanzar paso a paso y ver cómo cambian la memoria RAM, la tabla y la consola.
+          Avanzá paso a paso y mirá arriba en qué vuelta está, cómo cambian las cajas de memoria y cuándo sale del bucle.
         </p>
 
         <div class="panel">
           <div class="panel-bar">
             <div class="btn-group">
-              <button id="trModeFor" type="button" class="chip active">Ejemplo A: for (Sumatoria 1..4)</button>
-              <button id="trModeWhile" type="button" class="chip">Ejemplo B: while (Cuenta regresiva 3..0)</button>
+              <button id="trModeFor" type="button" class="chip active">for · Sumar del 1 al 4</button>
+              <button id="trModeWhile" type="button" class="chip">while · Cuenta regresiva 3..0</button>
             </div>
             <div class="btn-group">
               <button id="trPrev" type="button">← Anterior</button>
-              <button id="trNext" type="button" class="primary">Siguiente paso →</button>
+              <button id="trNext" type="button" class="primary">Siguiente vuelta →</button>
               <button id="trReset" type="button">↺ Reiniciar</button>
             </div>
           </div>
           <div class="panel-body">
+            <!-- Barra gráfica de vueltas -->
+            <div id="trLaps" class="loop-track"></div>
+
             <div class="split-2">
               <div>
                 <div id="trCode" class="trace-code"></div>
-                <div class="terminal-box" style="margin-top: 10px; min-height: 78px;">
-                  <div class="term-muted">// Consola simulada</div>
+                <div class="terminal-box" style="margin-top: 10px; min-height: 74px;">
+                  <div class="term-muted">// Lo que imprime la terminal</div>
                   <div id="trConsole"></div>
                 </div>
               </div>
               <div>
-                <div id="trMem" class="mem-boxes"></div>
+                <div id="trMem" class="big-vars"></div>
                 <div id="trNote" class="callout ts" style="margin-top: 0; margin-bottom: 12px;"></div>
-                <div style="max-height: 215px; overflow-y: auto;">
-                  <table class="trace-tbl">
-                    <thead id="trHead"></thead>
-                    <tbody id="trBody"></tbody>
-                  </table>
-                </div>
+                <table class="mini-tbl">
+                  <thead id="trHead"></thead>
+                  <tbody id="trBody"></tbody>
+                </table>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 10: DOMINGO — SETUP + MÉTODO PRIMM -->
-      <section class="slide wide" data-title="Domingo · Setup + PRIMM">
-        <p class="eyebrow ok">Domingo · Bloque 1 · Laboratorio Práctico en Vivo</p>
-        <h2>Arrancamos el domingo: rama limpia + método PRIMM</h2>
-        <div class="grid-2">
-          <div class="card accent-node">
-            <h3>1. Setup en tu terminal (todos juntos)</h3>
-            <p>Primero <strong>Sync fork</strong> en GitHub, después en tu terminal de VS Code:</p>
-            <pre class="code-block" style="margin-top: 8px;"><code>git checkout main
+      <!-- SLIDE 10: SETUP DE RAMA Y CARPETA -->
+      <section class="slide" data-title="Práctica · Setup Semana 1">
+        <p class="eyebrow ok">Bloque 5 · Arrancamos a Programar</p>
+        <h2>Prepará tu rama y carpeta antes del primer ejercicio</h2>
+        <p class="lead">
+          Primero tocá <strong>Sync fork</strong> en GitHub. Después, en tu terminal de VS Code corré estos 5 comandos en orden:
+        </p>
+        <pre class="code-block"><code>git checkout main
 git pull origin main
 git checkout -b entrega/semana-01
-mkdir -p entregas/tu-usuario/semana-01
-cd entregas/tu-usuario/semana-01</code></pre>
-            <p style="margin-top: 8px;">Verificá con <code>git branch</code> y <code>pwd</code> antes de crear tu primer archivo.</p>
-          </div>
-
-          <div class="card accent-ts">
-            <h3>2. Método PRIMM (no arrancar a ciegas)</h3>
-            <ul class="clean" style="margin-top: 6px;">
-              <li><span class="num-badge">P</span><span><strong>Predict:</strong> leé el código y predecí la salida antes de correrlo.</span></li>
-              <li><span class="num-badge">R</span><span><strong>Run:</strong> ejecutá <code>node archivo.ts</code> y contrastá.</span></li>
-              <li><span class="num-badge">I</span><span><strong>Investigate:</strong> entendé <em>por qué</em> dio ese resultado.</span></li>
-              <li><span class="num-badge">M</span><span><strong>Modify:</strong> cambiá una condición o dato y volvé a probar.</span></li>
-              <li><span class="num-badge">M</span><span><strong>Make:</strong> recién ahí escribís tu ejercicio desde cero.</span></li>
-            </ul>
-          </div>
+mkdir -p entregas/&lt;tu-usuario-github&gt;/semana-01
+cd entregas/&lt;tu-usuario-github&gt;/semana-01</code></pre>
+        <div class="callout ok">
+          <strong>Verificación rápida:</strong> corré <code>git branch</code> (tiene que marcar <code>* entrega/semana-01</code>) y <code>pwd</code> (tiene que terminar en <code>semana-01</code>).
         </div>
       </section>
 
-      <!-- SLIDE 11: INTERACTIVO #4 — CAZADOR DE BUGS -->
+      <!-- SLIDE 11: INTERACTIVO #4 — CAZADOR DE BUGS (SIN SPOILERS) -->
       <section class="slide wide" data-title="Interactivo · Cazador de Bugs">
-        <p class="eyebrow err">Domingo · Bloque 2 · Interactivo #4</p>
+        <p class="eyebrow err">Bloque 5 · Entrenamiento de Ojo</p>
         <h2>Cazador de Bugs: encontrá el fallo solo leyendo</h2>
         <p class="lead">
-          En la era de la IA, auditar código roto vale tanto como escribirlo. Detectá qué falla en cada snippet antes de revelar la solución.
+          Leé cada código con calma y decí en voz alta <strong>qué línea está mal y por qué</strong> antes de revelar la solución.
         </p>
 
         <div class="panel">
           <div class="panel-bar">
             <div class="btn-group">
-              <button type="button" class="chip active bug-tab" data-bug="0">Bug 1 · Scope roto</button>
-              <button type="button" class="chip bug-tab" data-bug="1">Bug 2 · Off-by-one (&lt; vs &lt;=)</button>
-              <button type="button" class="chip bug-tab" data-bug="2">Bug 3 · while infinito</button>
+              <button type="button" class="chip active bug-tab" data-bug="0">Bug 1 · Variable invisible</button>
+              <button type="button" class="chip bug-tab" data-bug="1">Bug 2 · La suma da mal</button>
+              <button type="button" class="chip bug-tab" data-bug="2">Bug 3 · Nunca termina</button>
             </div>
             <button id="bugRevealBtn" type="button" class="primary">Revelar diagnóstico y solución</button>
           </div>
@@ -1318,7 +1099,7 @@ cd entregas/tu-usuario/semana-01</code></pre>
                 <div class="callout ok" id="bugExplain" style="margin-top: 10px;"></div>
               </div>
               <div id="bugHiddenPlaceholder" class="card" style="justify-content: center; align-items: center; text-align: center;">
-                <p style="font-size: 14px; color: var(--muted);">Leé las líneas de la izquierda y decí en voz alta <strong>qué línea falla y por qué</strong>.</p>
+                <p style="font-size: 14px; color: var(--muted);">Leé las líneas de la izquierda y decí en voz alta <strong>qué falla y cómo lo arreglarías</strong>.</p>
               </div>
             </div>
           </div>
@@ -1393,7 +1174,7 @@ cd entregas/tu-usuario/semana-01</code></pre>
       </div>
     </footer>
 
-    <!-- Modal Índice de Slides -->
+    <!-- Modal Índice -->
     <div id="overviewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Índice de diapositivas">
       <div class="modal">
         <div class="modal-head">
@@ -1428,7 +1209,6 @@ cd entregas/tu-usuario/semana-01</code></pre>
         }
         return 0;
       }
-
       let index = getInitialSlide();
 
       function renderSlides(updateHash = true) {
@@ -1440,13 +1220,9 @@ cd entregas/tu-usuario/semana-01</code></pre>
         if (updateHash) history.replaceState(null, '', `#slide-${index + 1}`);
         updateOverviewHighlight();
       }
-
       function goTo(newIndex) {
         const clamped = Math.max(0, Math.min(slides.length - 1, newIndex));
-        if (clamped !== index) {
-          index = clamped;
-          renderSlides();
-        }
+        if (clamped !== index) { index = clamped; renderSlides(); }
       }
 
       function applyTheme(dark) {
@@ -1454,12 +1230,8 @@ cd entregas/tu-usuario/semana-01</code></pre>
         themeBtn.textContent = dark ? 'Claro' : 'OLED';
         try { localStorage.setItem('wtdev-semana1-theme', dark ? 'dark' : 'light'); } catch {}
       }
-      function toggleTheme() {
-        applyTheme(!document.documentElement.classList.contains('dark'));
-      }
-      try {
-        if (localStorage.getItem('wtdev-semana1-theme') === 'dark') applyTheme(true);
-      } catch {}
+      function toggleTheme() { applyTheme(!document.documentElement.classList.contains('dark')); }
+      try { if (localStorage.getItem('wtdev-semana1-theme') === 'dark') applyTheme(true); } catch {}
 
       function toggleFullscreen() {
         if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
@@ -1494,13 +1266,11 @@ cd entregas/tu-usuario/semana-01</code></pre>
       themeBtn.addEventListener('click', toggleTheme);
       fsBtn.addEventListener('click', toggleFullscreen);
       restartBtn.addEventListener('click', () => goTo(0));
-
       window.addEventListener('hashchange', () => { index = getInitialSlide(); renderSlides(false); });
 
       function isEditing(el) {
         return el && (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT' || el.isContentEditable);
       }
-
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           if (overviewModal.classList.contains('open')) { closeModal(); return; }
@@ -1515,68 +1285,51 @@ cd entregas/tu-usuario/semana-01</code></pre>
       });
 
       /* ================================
-         WIDGET #1: PIPELINE TS (VS CODE vs NODE)
+         WIDGET #1 (SLIDE 4): VS CODE vs NODE (SIMPLE)
          ================================ */
-      const amValidBtn = document.getElementById('amValidBtn');
-      const amErrBtn = document.getElementById('amErrBtn');
-      const amStageBtns = Array.from(document.querySelectorAll('[data-am-stage]'));
-      const amCodeTitle = document.getElementById('amCodeTitle');
-      const amCodeView = document.getElementById('amCodeView');
-      const amOutputBox = document.getElementById('amOutputBox');
+      const tsOkBtn = document.getElementById('tsOkBtn');
+      const tsErrBtn = document.getElementById('tsErrBtn');
+      const flowStep1 = document.getElementById('flowStep1');
+      const flowStep2 = document.getElementById('flowStep2');
+      const flowStep3 = document.getElementById('flowStep3');
+      const tsSimpleCode = document.getElementById('tsSimpleCode');
+      const tsSimpleOut = document.getElementById('tsSimpleOut');
 
-      let amMode = 'valid'; // 'valid' | 'error'
-      let amStage = 0;      // 0: VS Code, 1: Node strip, 2: V8/CPU
+      let tsMode = 'ok';
 
-      function renderTsPipeline() {
-        amValidBtn.classList.toggle('active', amMode === 'valid');
-        amErrBtn.classList.toggle('active', amMode === 'error');
-        amStageBtns.forEach((b, i) => b.classList.toggle('active', i === amStage));
+      function renderTsSimple() {
+        const isErr = tsMode === 'err';
+        tsOkBtn.classList.toggle('active', !isErr);
+        tsErrBtn.classList.toggle('active', isErr);
 
-        const isErr = amMode === 'error';
-        if (amStage === 0) {
-          amCodeTitle.textContent = 'Etapa 1 · Archivo demo.ts en VS Code (tsserver activo)';
-          if (!isErr) {
-            amCodeView.innerHTML = `<code><span class="tok-kw">const</span> nombre: <span class="tok-type">string</span> = <span class="tok-str">"Mateo"</span>;\n<span class="tok-kw">const</span> edad: <span class="tok-type">number</span> = <span class="tok-num">25</span>;\nconsole.log(<span class="tok-str">\`\${nombre} tiene \${edad} años\`</span>);</code>`;
-            amOutputBox.innerHTML = `
-              <div class="term-muted">// Diagnóstico de VS Code (sin ejecutar nada)</div>
-              <div class="term-ok">✓ 0 errores de tipo detectados por tsserver.</div>
-              <div class="term-muted">VS Code leyó <code>: string</code> y <code>: number</code> y confirmó que los valores coinciden.</div>`;
-          } else {
-            amCodeView.innerHTML = `<code><span class="tok-kw">const</span> nombre: <span class="tok-type">string</span> = <span class="tok-str">"Mateo"</span>;\n<span class="tok-kw">const</span> <span class="tok-err">edad</span>: <span class="tok-type">number</span> = <span class="tok-str">"veinte"</span>;\nconsole.log(<span class="tok-str">\`\${nombre} tiene \${edad} años\`</span>);</code>`;
-            amOutputBox.innerHTML = `
-              <div class="term-muted">// Diagnóstico de VS Code (antes de tocar la terminal)</div>
-              <div class="term-hl">✗ Error en línea 2: Type 'string' is not assignable to type 'number'.</div>
-              <div class="term-muted">Error Lens te frena acá mismo. Todavía no corriste Node.</div>`;
-          }
-        } else if (amStage === 1) {
-          amCodeTitle.textContent = 'Etapa 2 · Node.js borra los tipos al vuelo (Type Stripping)';
-          const valHtml = isErr ? `<span class="tok-str">"veinte"</span>` : `<span class="tok-num">25</span>`;
-          amCodeView.innerHTML = `<code><span class="tok-kw">const</span> nombre<span class="tok-ghost">: string</span> = <span class="tok-str">"Mateo"</span>;\n<span class="tok-kw">const</span> edad<span class="tok-ghost">: number</span> = ${valHtml};\nconsole.log(<span class="tok-str">\`\${nombre} tiene \${edad} años\`</span>);</code>`;
-          amOutputBox.innerHTML = `
+        if (!isErr) {
+          flowStep1.innerHTML = 'VS Code revisa que <code>25</code> sea <code>number</code> → <strong>todo verde</strong>.';
+          flowStep2.innerHTML = 'Node borra <code>: number</code> al vuelo y deja JS limpio.';
+          flowStep3.innerHTML = 'Imprime <code>26</code> correctamente en la terminal.';
+          tsSimpleCode.innerHTML = `<code><span class="tok-kw">const</span> edad: <span class="tok-type">number</span> = <span class="tok-num">25</span>;\nconsole.log(edad + <span class="tok-num">1</span>);</code>`;
+          tsSimpleOut.innerHTML = `
             <div><span class="term-prompt">$</span> node demo.ts</div>
-            <div class="term-warn">→ Node reemplaza <code>: string</code> y <code>: number</code> por espacios en blanco (para no mover los números de línea).</div>
-            <div class="term-muted">${isErr ? '¡OJO! Node NO revisó que "veinte" fuera texto. Solo borró el tipo y pasó JS puro a V8.' : 'Ahora el código es 100% JavaScript estándar listo para el motor V8.'}</div>`;
+            <div class="term-muted">// Node borra ": number" → const edad = 25;</div>
+            <div class="term-ok"><strong>26</strong></div>
+            <div class="term-muted">Sin subrayados rojos en VS Code + resultado exacto en Node.</div>`;
         } else {
-          amCodeTitle.textContent = 'Etapa 3 · Motor V8 compila JS a código máquina (CPU)';
-          const valHtml = isErr ? `<span class="tok-str">"veinte"</span>` : `<span class="tok-num">25</span>`;
-          amCodeView.innerHTML = `<code><span class="tok-kw">const</span> nombre         = <span class="tok-str">"Mateo"</span>;\n<span class="tok-kw">const</span> edad         = ${valHtml};\nconsole.log(<span class="tok-str">\`\${nombre} tiene \${edad} años\`</span>);</code>`;
-          amOutputBox.innerHTML = isErr
-            ? `<div><span class="term-prompt">$</span> node demo.ts</div>
-               <div class="term-warn">Mateo tiene veinte años</div>
-               <div class="term-hl"><strong>Regla clave:</strong> Corrió igual aunque estaba roto en TS. Si después hacías <code>edad + 1</code> daba <code>"veinte1"</code>. <strong>Jamás ignores subrayados rojos en VS Code.</strong></div>`
-            : `<div><span class="term-prompt">$</span> node demo.ts</div>
-               <div class="term-ok">Mateo tiene 25 años</div>
-               <div class="term-muted">V8 tradujo ese JavaScript a instrucciones de tu CPU y mostró el resultado en la terminal.</div>`;
+          flowStep1.innerHTML = 'VS Code te frena con <strong>subrayado rojo</strong>: <code>"25"</code> es texto, no número.';
+          flowStep2.innerHTML = '¡OJO! Si corrés Node igual, <strong>Node borra <code>: number</code> sin avisarte</strong>.';
+          flowStep3.innerHTML = 'JS concatena texto y te imprime <strong>"251"</strong> (bug silencioso).';
+          tsSimpleCode.innerHTML = `<code><span class="tok-kw">const</span> <span class="tok-err">edad</span>: <span class="tok-type">number</span> = <span class="tok-str">"25"</span>; <span class="tok-cmt">// ✗ Error rojo en VS Code</span>\nconsole.log(edad + <span class="tok-num">1</span>);</code>`;
+          tsSimpleOut.innerHTML = `
+            <div><span class="term-prompt">$</span> node demo.ts</div>
+            <div class="term-muted">// Node borra ": number" → const edad = "25";</div>
+            <div class="term-warn"><strong>"251"</strong>  ← ¡te pegó el 1 al texto!</div>
+            <div class="term-hl"><strong>Regla clave:</strong> Node NO chequea tipos. <strong>Jamás</strong> ignores un subrayado rojo en VS Code.</div>`;
         }
       }
-
-      amValidBtn.addEventListener('click', () => { amMode = 'valid'; renderTsPipeline(); });
-      amErrBtn.addEventListener('click', () => { amMode = 'error'; renderTsPipeline(); });
-      amStageBtns.forEach((btn, i) => btn.addEventListener('click', () => { amStage = i; renderTsPipeline(); }));
-      renderTsPipeline();
+      tsOkBtn.addEventListener('click', () => { tsMode = 'ok'; renderTsSimple(); });
+      tsErrBtn.addEventListener('click', () => { tsMode = 'err'; renderTsSimple(); });
+      renderTsSimple();
 
       /* ================================
-         WIDGET #2: SIMULADOR IF / ELSE IF
+         WIDGET #2 (SLIDE 7): DESAFÍO IF / ELSE IF
          ================================ */
       const montoSlider = document.getElementById('montoSlider');
       const montoVal = document.getElementById('montoVal');
@@ -1588,7 +1341,7 @@ cd entregas/tu-usuario/semana-01</code></pre>
       const simExplain = document.getElementById('simExplain');
 
       let simSocio = true;
-      let simOrder = 'bug'; // 'bug' | 'fix'
+      let simOrder = 'bug';
 
       function renderSim() {
         const monto = Number(montoSlider.value);
@@ -1599,8 +1352,7 @@ cd entregas/tu-usuario/semana-01</code></pre>
         ordFixBtn.classList.toggle('active', simOrder === 'fix');
 
         let desc = 0;
-        let hitBranch = 2; // 0, 1, or 2 (else)
-
+        let hitBranch = 2;
         if (simOrder === 'bug') {
           if (monto > 20000) { desc = 0.15; hitBranch = 0; }
           else if (monto > 20000 && simSocio) { desc = 0.20; hitBranch = 1; }
@@ -1617,23 +1369,23 @@ cd entregas/tu-usuario/semana-01</code></pre>
         simResultBadge.textContent = `Descuento: ${Math.round(desc * 100)}% · Total: $${total.toLocaleString('es-AR')}`;
         simResultBadge.className = isBugTrap ? 'tag err' : (desc > 0 ? 'tag node' : 'tag');
 
-        const b0Class = hitBranch === 0 ? (isBugTrap ? 'bug-hit' : 'hit') : 'skip';
-        const b1Class = hitBranch === 1 ? 'hit' : 'skip';
-        const b2Class = hitBranch === 2 ? 'hit' : 'skip';
+        const b0 = hitBranch === 0 ? (isBugTrap ? 'bug-hit' : 'hit') : 'skip';
+        const b1 = hitBranch === 1 ? 'hit' : 'skip';
+        const b2 = hitBranch === 2 ? 'hit' : 'skip';
 
         if (simOrder === 'bug') {
           simCodeBox.innerHTML = `
-            <div class="branch-line ${b0Class}">if (monto &gt; 20000) { descuento = 0.15; }  <span class="term-muted">// ${monto > 20000}</span></div>
-            <div class="branch-line ${b1Class}">else if (monto &gt; 20000 &amp;&amp; esSocio) { descuento = 0.20; }  <span class="term-muted">// ¡inalcanzable!</span></div>
-            <div class="branch-line ${b2Class}">else { descuento = 0; }</div>`;
+            <div class="branch-line ${b0}">if (monto &gt; 20000) { descuento = 0.15; }</div>
+            <div class="branch-line ${b1}">else if (monto &gt; 20000 &amp;&amp; esSocio) { descuento = 0.20; }</div>
+            <div class="branch-line ${b2}">else { descuento = 0; }</div>`;
           simExplain.innerHTML = isBugTrap
-            ? '<strong>¡Trampa activada!</strong> Aunque es socio y supera $20.000, entró en el primer <code>if</code> y JavaScript salteó el <code>else if</code>. Le cobraste mal.'
-            : 'Probá subir el monto por encima de <strong>$20.000</strong> con <code>esSocio = true</code> para ver por qué este orden tiene un bug.';
+            ? '<strong>Pregunta al grupo:</strong> ¿Por qué nunca entró a la segunda línea? ¿Qué habría que cambiar?'
+            : 'Mové el monto arriba de <strong>$20.000</strong> con <code>esSocio = true</code> para ver el fallo.';
         } else {
           simCodeBox.innerHTML = `
-            <div class="branch-line ${b0Class}">if (monto &gt; 20000 &amp;&amp; esSocio) { descuento = 0.20; }  <span class="term-muted">// ${monto > 20000 && simSocio}</span></div>
-            <div class="branch-line ${b1Class}">else if (monto &gt; 20000) { descuento = 0.15; }  <span class="term-muted">// ${monto > 20000 && !simSocio}</span></div>
-            <div class="branch-line ${b2Class}">else { descuento = 0; }</div>`;
+            <div class="branch-line ${b0}">if (monto &gt; 20000 &amp;&amp; esSocio) { descuento = 0.20; }</div>
+            <div class="branch-line ${b1}">else if (monto &gt; 20000) { descuento = 0.15; }</div>
+            <div class="branch-line ${b2}">else { descuento = 0; }</div>`;
           simExplain.innerHTML = '<strong>Regla de oro:</strong> en un <code>if / else if</code> siempre poné primero la condición <strong>más específica</strong> (la que exige más requisitos con <code>&&</code>).';
         }
       }
@@ -1645,10 +1397,11 @@ cd entregas/tu-usuario/semana-01</code></pre>
       renderSim();
 
       /* ================================
-         WIDGET #3: TRACE TABLE INTERACTIVA
+         WIDGET #3 (SLIDE 9): VISUALIZADOR GRÁFICO DE BUCLES
          ================================ */
       const TRACE_DATA = {
         for: {
+          laps: ['Inicio', 'Vuelta 1', 'Vuelta 2', 'Vuelta 3', 'Vuelta 4', 'Salida'],
           lines: [
             'let suma: number = 0;',
             'for (let i: number = 1; i <= 4; i++) {',
@@ -1656,22 +1409,18 @@ cd entregas/tu-usuario/semana-01</code></pre>
             '}',
             'console.log(`Total: ${suma}`);'
           ],
-          headers: ['Paso', 'i', 'i <= 4', 'Operación', 'suma'],
+          headers: ['Vuelta', 'i', 'suma'],
           steps: [
-            { line: 0, mem: { i: '—', suma: 0 }, console: [], note: 'Declaramos el acumulador suma inicializado en 0.', row: ['Inicio', '—', '—', 'suma = 0', '0'] },
-            { line: 1, mem: { i: 1, suma: 0 }, console: [], note: 'Arranca el for: i = 1. Evalúa 1 <= 4 → true (entra).', row: ['Vuelta 1', '1', 'true', 'entra al bloque', '0'] },
-            { line: 2, mem: { i: 1, suma: 1 }, console: [], note: 'Ejecuta suma = 0 + 1 → suma pasa a valer 1.', row: ['Vuelta 1', '1', 'true', 'suma = 0 + 1', '1'] },
-            { line: 1, mem: { i: 2, suma: 1 }, console: [], note: 'Fin de vuelta: i++ (i = 2). Evalúa 2 <= 4 → true.', row: ['Vuelta 2', '2', 'true', 'i++ → entra', '1'] },
-            { line: 2, mem: { i: 2, suma: 3 }, console: [], note: 'Ejecuta suma = 1 + 2 → suma pasa a valer 3.', row: ['Vuelta 2', '2', 'true', 'suma = 1 + 2', '3'] },
-            { line: 1, mem: { i: 3, suma: 3 }, console: [], note: 'Fin de vuelta: i++ (i = 3). Evalúa 3 <= 4 → true.', row: ['Vuelta 3', '3', 'true', 'i++ → entra', '3'] },
-            { line: 2, mem: { i: 3, suma: 6 }, console: [], note: 'Ejecuta suma = 3 + 3 → suma pasa a valer 6.', row: ['Vuelta 3', '3', 'true', 'suma = 3 + 3', '6'] },
-            { line: 1, mem: { i: 4, suma: 6 }, console: [], note: 'Fin de vuelta: i++ (i = 4). Evalúa 4 <= 4 → true.', row: ['Vuelta 4', '4', 'true', 'i++ → entra', '6'] },
-            { line: 2, mem: { i: 4, suma: 10 }, console: [], note: 'Ejecuta suma = 6 + 4 → suma pasa a valer 10.', row: ['Vuelta 4', '4', 'true', 'suma = 6 + 4', '10'] },
-            { line: 1, mem: { i: 5, suma: 10 }, console: [], note: 'i++ (i = 5). Evalúa 5 <= 4 → false. ¡Sale del bucle!', row: ['Salida', '5', 'false', 'sale del for', '10'] },
-            { line: 4, mem: { i: 'murió', suma: 10 }, console: ['Total: 10'], note: 'i ya murió (scope del for). Imprime "Total: 10".', row: ['Fin', '—', '—', 'console.log', '10'] }
+            { lap: 0, line: 0, vars: [{ k: 'i', v: '—', d: 'todavía no arrancó' }, { k: 'suma', v: '0', d: 'valor inicial' }], console: [], note: 'Arrancamos con la caja <strong>suma = 0</strong>.', row: ['Inicio', '—', '0'] },
+            { lap: 1, line: 2, vars: [{ k: 'i', v: '1', d: '1 <= 4 ✓' }, { k: 'suma', v: '1', d: '0 + 1 = 1' }], console: [], note: 'Vuelta 1: suma <strong>1</strong> a la caja → ahora <code>suma</code> vale <strong>1</strong>.', row: ['Vuelta 1', '1', '1'] },
+            { lap: 2, line: 2, vars: [{ k: 'i', v: '2', d: '2 <= 4 ✓' }, { k: 'suma', v: '3', d: '1 + 2 = 3' }], console: [], note: 'Vuelta 2: suma <strong>2</strong> → ahora <code>suma</code> vale <strong>3</strong>.', row: ['Vuelta 2', '2', '3'] },
+            { lap: 3, line: 2, vars: [{ k: 'i', v: '3', d: '3 <= 4 ✓' }, { k: 'suma', v: '6', d: '3 + 3 = 6' }], console: [], note: 'Vuelta 3: suma <strong>3</strong> → ahora <code>suma</code> vale <strong>6</strong>.', row: ['Vuelta 3', '3', '6'] },
+            { lap: 4, line: 2, vars: [{ k: 'i', v: '4', d: '4 <= 4 ✓' }, { k: 'suma', v: '10', d: '6 + 4 = 10' }], console: [], note: 'Vuelta 4: suma <strong>4</strong> → ahora <code>suma</code> vale <strong>10</strong>.', row: ['Vuelta 4', '4', '10'] },
+            { lap: 5, line: 4, vars: [{ k: 'i', v: '5', d: '5 <= 4 ✗ (sale)' }, { k: 'suma', v: '10', d: 'resultado final' }], console: ['Total: 10'], note: '<code>i</code> llega a 5, la condición da <code>false</code>, sale del <code>for</code> e imprime <strong>Total: 10</strong>.', row: ['Salida', '5 (fin)', '10'] }
           ]
         },
         while: {
+          laps: ['Inicio', '3 >= 0', '2 >= 0', '1 >= 0', '0 >= 0', 'Salida'],
           lines: [
             'let cuenta: number = 3;',
             'while (cuenta >= 0) {',
@@ -1680,20 +1429,14 @@ cd entregas/tu-usuario/semana-01</code></pre>
             '}',
             'console.log("¡Despegue!");'
           ],
-          headers: ['Paso', 'cuenta', 'cuenta >= 0', 'Acción'],
+          headers: ['Vuelta', 'cuenta', '¿sigue?'],
           steps: [
-            { line: 0, mem: { cuenta: 3 }, console: [], note: 'Inicializamos cuenta en 3.', row: ['Inicio', '3', '—', 'cuenta = 3'] },
-            { line: 1, mem: { cuenta: 3 }, console: [], note: 'Evalúa 3 >= 0 → true. Entra al while.', row: ['Vuelta 1', '3', 'true', 'entra'] },
-            { line: 2, mem: { cuenta: 3 }, console: ['3'], note: 'Imprime 3 en consola.', row: ['Vuelta 1', '3', 'true', 'imprime 3'] },
-            { line: 3, mem: { cuenta: 2 }, console: ['3'], note: 'cuenta-- resta 1 → ahora cuenta vale 2.', row: ['Vuelta 1', '2', '—', 'cuenta--'] },
-            { line: 2, mem: { cuenta: 2 }, console: ['3', '2'], note: '2 >= 0 es true → imprime 2.', row: ['Vuelta 2', '2', 'true', 'imprime 2'] },
-            { line: 3, mem: { cuenta: 1 }, console: ['3', '2'], note: 'cuenta-- → ahora vale 1.', row: ['Vuelta 2', '1', '—', 'cuenta--'] },
-            { line: 2, mem: { cuenta: 1 }, console: ['3', '2', '1'], note: '1 >= 0 es true → imprime 1.', row: ['Vuelta 3', '1', 'true', 'imprime 1'] },
-            { line: 3, mem: { cuenta: 0 }, console: ['3', '2', '1'], note: 'cuenta-- → ahora vale 0.', row: ['Vuelta 3', '0', '—', 'cuenta--'] },
-            { line: 2, mem: { cuenta: 0 }, console: ['3', '2', '1', '0'], note: '0 >= 0 es true → imprime 0.', row: ['Vuelta 4', '0', 'true', 'imprime 0'] },
-            { line: 3, mem: { cuenta: -1 }, console: ['3', '2', '1', '0'], note: 'cuenta-- → ahora vale -1.', row: ['Vuelta 4', '-1', '—', 'cuenta--'] },
-            { line: 1, mem: { cuenta: -1 }, console: ['3', '2', '1', '0'], note: 'Evalúa -1 >= 0 → false. Sale del while.', row: ['Salida', '-1', 'false', 'sale'] },
-            { line: 5, mem: { cuenta: -1 }, console: ['3', '2', '1', '0', '¡Despegue!'], note: 'Imprime "¡Despegue!" y termina el programa.', row: ['Fin', '-1', 'false', '¡Despegue!'] }
+            { lap: 0, line: 0, vars: [{ k: 'cuenta', v: '3', d: 'valor inicial' }], console: [], note: 'Arrancamos con <strong>cuenta = 3</strong>.', row: ['Inicio', '3', '—'] },
+            { lap: 1, line: 3, vars: [{ k: 'cuenta', v: '2', d: 'imprimió 3 → restó 1' }], console: ['3'], note: '3 >= 0 es <code>true</code>: imprime <strong>3</strong> y baja a 2.', row: ['Vuelta 1', '3 → 2', 'true'] },
+            { lap: 2, line: 3, vars: [{ k: 'cuenta', v: '1', d: 'imprimió 2 → restó 1' }], console: ['3', '2'], note: '2 >= 0 es <code>true</code>: imprime <strong>2</strong> y baja a 1.', row: ['Vuelta 2', '2 → 1', 'true'] },
+            { lap: 3, line: 3, vars: [{ k: 'cuenta', v: '0', d: 'imprimió 1 → restó 1' }], console: ['3', '2', '1'], note: '1 >= 0 es <code>true</code>: imprime <strong>1</strong> y baja a 0.', row: ['Vuelta 3', '1 → 0', 'true'] },
+            { lap: 4, line: 3, vars: [{ k: 'cuenta', v: '-1', d: 'imprimió 0 → restó 1' }], console: ['3', '2', '1', '0'], note: '0 >= 0 es <code>true</code>: imprime <strong>0</strong> y baja a -1.', row: ['Vuelta 4', '0 → -1', 'true'] },
+            { lap: 5, line: 5, vars: [{ k: 'cuenta', v: '-1', d: '-1 >= 0 ✗ (sale)' }], console: ['3', '2', '1', '0', '¡Despegue!'], note: '-1 >= 0 es <code>false</code>: sale del <code>while</code> e imprime <strong>¡Despegue!</strong>', row: ['Salida', '-1', 'false'] }
           ]
         }
       };
@@ -1703,6 +1446,7 @@ cd entregas/tu-usuario/semana-01</code></pre>
       const trPrev = document.getElementById('trPrev');
       const trNext = document.getElementById('trNext');
       const trReset = document.getElementById('trReset');
+      const trLaps = document.getElementById('trLaps');
       const trCode = document.getElementById('trCode');
       const trConsole = document.getElementById('trConsole');
       const trMem = document.getElementById('trMem');
@@ -1722,18 +1466,24 @@ cd entregas/tu-usuario/semana-01</code></pre>
         trPrev.disabled = trStep === 0;
         trNext.disabled = trStep === cfg.steps.length - 1;
 
+        trLaps.innerHTML = cfg.laps.map((label, i) => {
+          const cls = i < st.lap ? 'done' : (i === st.lap ? 'now' : '');
+          const icon = i < st.lap ? '✓ ' : (i === st.lap ? '▶ ' : '');
+          return `<div class="lap-pill ${cls}">${icon}${label}</div>`;
+        }).join('');
+
         trCode.innerHTML = cfg.lines.map((ln, i) =>
           `<div class="trace-line ${i === st.line ? 'active' : ''}"><span class="ln">${i + 1}</span><span>${ln.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span></div>`
         ).join('');
 
-        trMem.innerHTML = Object.entries(st.mem).map(([k, v]) =>
-          `<div class="mem-box"><div class="mk">${k}</div><div class="mv">${v}</div></div>`
+        trMem.innerHTML = st.vars.map((v) =>
+          `<div class="big-var"><div class="vk">${v.k}</div><div class="vv">${v.v}</div><div class="vd">${v.d}</div></div>`
         ).join('');
 
-        trNote.innerHTML = `<strong>Paso ${trStep + 1} / ${cfg.steps.length}:</strong> ${st.note}`;
+        trNote.innerHTML = st.note;
         trConsole.innerHTML = st.console.length
           ? st.console.map(c => `<div class="term-prompt">&gt; ${c}</div>`).join('')
-          : '<span class="term-muted">(todavía no se imprimió nada)</span>';
+          : '<span class="term-muted">(todavía no imprimió nada)</span>';
 
         trHead.innerHTML = `<tr>${cfg.headers.map(h => `<th>${h}</th>`).join('')}</tr>`;
         trBody.innerHTML = cfg.steps.slice(0, trStep + 1).map((s, idx) =>
@@ -1749,23 +1499,23 @@ cd entregas/tu-usuario/semana-01</code></pre>
       renderTrace();
 
       /* ================================
-         WIDGET #4: CAZADOR DE BUGS
+         WIDGET #4 (SLIDE 11): CAZADOR DE BUGS
          ================================ */
       const BUGS = [
         {
           broken: `<span class="tok-kw">const</span> nota: <span class="tok-type">number</span> = <span class="tok-num">8</span>;\n<span class="tok-kw">if</span> (nota &gt;= <span class="tok-num">7</span>) {\n  <span class="tok-kw">const</span> estado: <span class="tok-type">string</span> = <span class="tok-str">"Aprobado"</span>;\n}\nconsole.log(<span class="tok-err">estado</span>);`,
           fixed: `<span class="tok-kw">const</span> nota: <span class="tok-type">number</span> = <span class="tok-num">8</span>;\n<span class="tok-kw">let</span> estado: <span class="tok-type">string</span> = <span class="tok-str">"Desaprobado"</span>;\n<span class="tok-kw">if</span> (nota &gt;= <span class="tok-num">7</span>) {\n  estado = <span class="tok-str">"Aprobado"</span>;\n}\nconsole.log(estado);`,
-          explain: '<strong>Diagnóstico:</strong> <code>estado</code> se declaró dentro del <code>{ }</code> del <code>if</code> y murió al cerrarse la llave. Hay que declararla con <code>let</code> afuera y reasignarla adentro.'
+          explain: '<strong>Diagnóstico:</strong> <code>estado</code> nació adentro de la habitación <code>{ }</code> del <code>if</code>. Desde afuera el vidrio polarizado no te deja verla. Hay que declararla con <code>let</code> afuera y cambiarla adentro.'
         },
         {
           broken: `<span class="tok-cmt">// Objetivo: sumar del 1 al 5 (debe dar 15)</span>\n<span class="tok-kw">let</span> suma: <span class="tok-type">number</span> = <span class="tok-num">0</span>;\n<span class="tok-kw">for</span> (<span class="tok-kw">let</span> i: <span class="tok-type">number</span> = <span class="tok-num">1</span>; i &lt; <span class="tok-num">5</span>; i++) {\n  suma = suma + i;\n}\nconsole.log(suma); <span class="tok-cmt">// Imprime 10</span>`,
           fixed: `<span class="tok-cmt">// Objetivo: sumar del 1 al 5 (ahora da 15)</span>\n<span class="tok-kw">let</span> suma: <span class="tok-type">number</span> = <span class="tok-num">0</span>;\n<span class="tok-kw">for</span> (<span class="tok-kw">let</span> i: <span class="tok-type">number</span> = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">5</span>; i++) {\n  suma = suma + i;\n}\nconsole.log(suma); <span class="tok-cmt">// Imprime 15</span>`,
-          explain: '<strong>Diagnóstico (Off-by-one):</strong> la condición <code>i &lt; 5</code> frena cuando <code>i</code> llega a 5 sin incluirlo. Faltaba usar <code>&lt;=</code>.'
+          explain: '<strong>Diagnóstico:</strong> <code>i &lt; 5</code> frena antes de llegar al 5 (solo suma 1+2+3+4 = 10). Faltaba usar <code>&lt;=</code> para incluir el 5.'
         },
         {
           broken: `<span class="tok-kw">let</span> cuenta: <span class="tok-type">number</span> = <span class="tok-num">3</span>;\n<span class="tok-kw">while</span> (cuenta &gt;= <span class="tok-num">0</span>) {\n  console.log(cuenta);\n}\nconsole.log(<span class="tok-str">"¡Despegue!"</span>);`,
           fixed: `<span class="tok-kw">let</span> cuenta: <span class="tok-type">number</span> = <span class="tok-num">3</span>;\n<span class="tok-kw">while</span> (cuenta &gt;= <span class="tok-num">0</span>) {\n  console.log(cuenta);\n  cuenta--;\n}\nconsole.log(<span class="tok-str">"¡Despegue!"</span>);`,
-          explain: '<strong>Diagnóstico (Bucle infinito):</strong> <code>cuenta</code> siempre vale 3, así que <code>cuenta &gt;= 0</code> nunca da <code>false</code>. Faltaba <code>cuenta--</code> adentro del bloque (si te pasa en vivo: <code>Ctrl + C</code>).'
+          explain: '<strong>Diagnóstico (Bucle infinito):</strong> <code>cuenta</code> siempre vale 3, así que <code>cuenta &gt;= 0</code> nunca da <code>false</code>. Faltaba <code>cuenta--</code> adentro (si te pasa en consola: <code>Ctrl + C</code>).'
         }
       ];
 
@@ -1791,15 +1541,8 @@ cd entregas/tu-usuario/semana-01</code></pre>
         bugRevealBtn.textContent = bugRevealed ? 'Ocultar solución' : 'Revelar diagnóstico y solución';
       }
 
-      bugTabs.forEach((btn, i) => btn.addEventListener('click', () => {
-        activeBug = i;
-        bugRevealed = false;
-        renderBug();
-      }));
-      bugRevealBtn.addEventListener('click', () => {
-        bugRevealed = !bugRevealed;
-        renderBug();
-      });
+      bugTabs.forEach((btn, i) => btn.addEventListener('click', () => { activeBug = i; bugRevealed = false; renderBug(); }));
+      bugRevealBtn.addEventListener('click', () => { bugRevealed = !bugRevealed; renderBug(); });
       renderBug();
 
       /* Init */
