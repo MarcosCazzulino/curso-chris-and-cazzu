@@ -764,47 +764,9 @@
         </div>
       </section>
 
-      <!-- SLIDE 2: TERMINAL PARA NODE Y TYPESCRIPT -->
-      <section class="slide wide" data-title="Terminal · Ejecutar .ts y Errores">
-        <p class="eyebrow">Bloque 1 · Terminal para Node y TypeScript</p>
-        <h2>Ejecutar <code>.ts</code> y leer errores sin entrar en pánico</h2>
-        <div class="split-2" style="margin-top: 16px;">
-          <div class="card">
-            <h3>Flujo diario en la terminal</h3>
-            <p><strong>1. Parate en tu carpeta de trabajo:</strong></p>
-            <pre class="code-block" style="margin-top: 4px;"><code>cd entregas/tu-usuario/semana-01
-pwd
-ls</code></pre>
-            <p style="margin-top: 8px;"><strong>2. Corré tu archivo con Node LTS:</strong></p>
-            <pre class="code-block" style="margin-top: 4px;"><code>node 01-presentacion.ts</code></pre>
-            <ul class="clean" style="margin-top: 10px;">
-              <li><span class="num-badge">Tab</span><span>Autocompleta nombres de archivos <code>.ts</code> y carpetas.</span></li>
-              <li><span class="num-badge">↑</span><span>Repite el último <code>node ...</code> después de guardar (<code>Ctrl + S</code>).</span></li>
-              <li><span class="num-badge">^C</span><span><code>Ctrl + C</code> frena al instante un bucle infinito.</span></li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3>Cómo leer un error (Stack Trace) en 3 datos</h3>
-            <p>Cuando Node explota, leé <strong>de arriba hacia abajo</strong>:</p>
-            <div class="terminal-box" style="margin-top: 8px;">
-              <div><span class="term-prompt">$</span> node demo.ts</div>
-              <div class="term-hl"><strong>1. Dónde:</strong> .../semana-01/demo.ts:<strong>4</strong></div>
-              <div>const edad: number = 25;</div>
-              <div>edad = 26;</div>
-              <div class="term-warn">     ^  <strong>← 2. Línea exacta del problema</strong></div>
-              <div class="term-hl"><strong>3. Por qué:</strong> TypeError: Assignment to constant variable.</div>
-            </div>
-            <div class="callout err" style="margin-top: 12px;">
-              <strong>Error #1 de principiante:</strong> <code>Cannot find module</code> casi siempre significa que estás parado en otra carpeta. Tirás <code>pwd</code> y <code>ls</code> y lo resolvés en 3 segundos.
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 3: ¿QUÉ ES TYPESCRIPT, DÓNDE SE USA Y PARA QUÉ SIRVE? -->
+      <!-- SLIDE 2: ¿QUÉ ES TYPESCRIPT, DÓNDE SE USA Y PARA QUÉ SIRVE? -->
       <section class="slide wide" data-title="Teoría · ¿Qué es TypeScript?">
-        <p class="eyebrow">Bloque 2 · Introducción a TypeScript</p>
+        <p class="eyebrow">Bloque 1 · Introducción a TypeScript</p>
         <h2>¿Qué es TypeScript, dónde se usa y para qué sirve?</h2>
         <p class="lead">
           <strong>TypeScript (TS)</strong> es JavaScript con <strong>tipado estático</strong>: el mismo lenguaje que mueve la web, pero con un verificador que te avisa errores <em>antes</em> de ejecutar el programa.
@@ -851,9 +813,9 @@ console.log(precio * <span class="tok-num">2</span>);  <span class="tok-cmt">// 
         </div>
       </section>
 
-      <!-- SLIDE 4: INTERACTIVO #1 — CÓMO CORRE TS EN TU PC (SIMPLIFICADO) -->
+      <!-- SLIDE 3: INTERACTIVO #1 — CÓMO CORRE TS EN TU PC (SIMPLIFICADO) -->
       <section class="slide wide" data-title="Interactivo · VS Code vs Node.js">
-        <p class="eyebrow">Bloque 2 · Cómo funciona en tu PC</p>
+        <p class="eyebrow">Bloque 1 · Cómo funciona en tu PC</p>
         <h2>Dos roles separados: VS Code revisa · Node ejecuta</h2>
         <p class="lead">
           Tu computadora <strong>no ejecuta TypeScript directamente</strong>: primero VS Code chequea que los tipos estén bien, y cuando corrés <code>node archivo.ts</code>, Node borra las etiquetas de tipo y ejecuta JavaScript puro.
@@ -899,6 +861,44 @@ console.log(precio * <span class="tok-num">2</span>);  <span class="tok-cmt">// 
                 <pre class="code-block" style="margin-top: 0;" id="tsNodeCode"></pre>
                 <div id="tsNodeOut" class="terminal-box" style="margin-top: 10px;"></div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: TERMINAL PARA NODE Y TYPESCRIPT -->
+      <section class="slide wide" data-title="Terminal · Ejecutar .ts y Errores">
+        <p class="eyebrow">Bloque 2 · Terminal para Node y TypeScript</p>
+        <h2>Ejecutar <code>.ts</code> y leer errores sin entrar en pánico</h2>
+        <div class="split-2" style="margin-top: 16px;">
+          <div class="card">
+            <h3>Flujo diario en la terminal</h3>
+            <p><strong>1. Parate en tu carpeta de trabajo:</strong></p>
+            <pre class="code-block" style="margin-top: 4px;"><code>cd entregas/tu-usuario/semana-01
+pwd
+ls</code></pre>
+            <p style="margin-top: 8px;"><strong>2. Corré tu archivo con Node LTS:</strong></p>
+            <pre class="code-block" style="margin-top: 4px;"><code>node 01-presentacion.ts</code></pre>
+            <ul class="clean" style="margin-top: 10px;">
+              <li><span class="num-badge">Tab</span><span>Autocompleta nombres de archivos <code>.ts</code> y carpetas.</span></li>
+              <li><span class="num-badge">↑</span><span>Repite el último <code>node ...</code> después de guardar (<code>Ctrl + S</code>).</span></li>
+              <li><span class="num-badge">^C</span><span><code>Ctrl + C</code> frena al instante un bucle infinito.</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Cómo leer un error (Stack Trace) en 3 datos</h3>
+            <p>Cuando Node explota, leé <strong>de arriba hacia abajo</strong>:</p>
+            <div class="terminal-box" style="margin-top: 8px;">
+              <div><span class="term-prompt">$</span> node demo.ts</div>
+              <div class="term-hl"><strong>1. Dónde:</strong> .../semana-01/demo.ts:<strong>4</strong></div>
+              <div>const edad: number = 25;</div>
+              <div>edad = 26;</div>
+              <div class="term-warn">     ^  <strong>← 2. Línea exacta del problema</strong></div>
+              <div class="term-hl"><strong>3. Por qué:</strong> TypeError: Assignment to constant variable.</div>
+            </div>
+            <div class="callout err" style="margin-top: 12px;">
+              <strong>Error #1 de principiante:</strong> <code>Cannot find module</code> casi siempre significa que estás parado en otra carpeta. Tirás <code>pwd</code> y <code>ls</code> y lo resolvés en 3 segundos.
             </div>
           </div>
         </div>
@@ -1165,9 +1165,9 @@ total = total + <span class="tok-num">500</span>; <span class="tok-cmt">// ahora
         <div class="panel">
           <div class="panel-bar">
             <div class="btn-group">
-              <button type="button" class="chip active bug-tab" data-bug="0">Bug 1 · Scope roto</button>
-              <button type="button" class="chip bug-tab" data-bug="1">Bug 2 · Factorial que da 0</button>
-              <button type="button" class="chip bug-tab" data-bug="2">Bug 3 · while infinito</button>
+              <button type="button" class="chip active bug-tab" data-bug="0">Desafío 1</button>
+              <button type="button" class="chip bug-tab" data-bug="1">Desafío 2</button>
+              <button type="button" class="chip bug-tab" data-bug="2">Desafío 3</button>
             </div>
             <button id="bugRevealBtn" type="button" class="primary">Revelar diagnóstico y solución</button>
           </div>
@@ -1246,7 +1246,9 @@ cd entregas/tu-usuario/semana-01</code></pre>
         </div>
 
         <div class="callout ts">
-          <strong>Tip para el Ejercicio 12 (sin leer teclado):</strong> generá un número al azar entre 0 y 2 con <code>const azar: number = Math.floor(Math.random() * 3);</code> (<code>0 = "piedra"</code>, <code>1 = "papel"</code>, <code>2 = "tijera"</code>) dentro de un <code>for</code> de 3 rondas.
+          <strong>2 tips rápidos para la guía:</strong><br />
+          • <strong>Ej. 2 (Calculadora):</strong> tipá el operador así → <code>const operador: '+' | '-' | '*' | '/' = '+';</code><br />
+          • <strong>Ej. 12 (Piedra, Papel o Tijera, sin leer teclado):</strong> sacá un número al azar entre 0 y 2 con <code>const azar: number = Math.floor(Math.random() * 3);</code> (<code>0 = "piedra"</code>, <code>1 = "papel"</code>, <code>2 = "tijera"</code>) dentro de un <code>for</code> de 3 rondas.
         </div>
       </section>
 
@@ -1606,7 +1608,7 @@ cd entregas/tu-usuario/semana-01</code></pre>
           explain: '<strong>Diagnóstico (Scope):</strong> <code>estado</code> nació adentro del <code>{ }</code> del <code>if</code> (detrás del vidrio polarizado) y murió al cerrarse la llave. Hay que declararla con <code>let</code> afuera y reasignarla adentro.'
         },
         {
-          broken: `<span class="tok-cmt">// Objetivo: calcular 5! (1 * 2 * 3 * 4 * 5 = 120)</span>\n<span class="tok-kw">let</span> factorial: <span class="tok-type">number</span> = <span class="tok-num">0</span>;\n<span class="tok-kw">for</span> (<span class="tok-kw">let</span> i: <span class="tok-type">number</span> = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">5</span>; i++) {\n  factorial = factorial * i;\n}\nconsole.log(factorial); <span class="tok-cmt">// ¡Imprime 0!</span>`,
+          broken: `<span class="tok-cmt">// Objetivo: calcular 5! (1 * 2 * 3 * 4 * 5 = 120)</span>\n<span class="tok-kw">let</span> factorial: <span class="tok-type">number</span> = <span class="tok-num">0</span>;\n<span class="tok-kw">for</span> (<span class="tok-kw">let</span> i: <span class="tok-type">number</span> = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">5</span>; i++) {\n  factorial = factorial * i;\n}\nconsole.log(factorial);`,
           fixed: `<span class="tok-cmt">// Objetivo: calcular 5! (ahora imprime 120)</span>\n<span class="tok-kw">let</span> factorial: <span class="tok-type">number</span> = <span class="tok-num">1</span>;\n<span class="tok-kw">for</span> (<span class="tok-kw">let</span> i: <span class="tok-type">number</span> = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">5</span>; i++) {\n  factorial = factorial * i;\n}\nconsole.log(factorial); <span class="tok-cmt">// Imprime 120</span>`,
           explain: '<strong>Diagnóstico (Acumulador en 0):</strong> no da ningún error rojo, pero todo número multiplicado por <code>0</code> da <code>0</code>. Los acumuladores de suma arrancan en <code>0</code>, pero los de <strong>multiplicación</strong> arrancan en <code>1</code>.'
         },
