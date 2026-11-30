@@ -489,57 +489,48 @@
         line-height: 1.3;
       }
 
-      /* Slide 6: One-way polarized mirror Scope visual */
-      .mirror-diagram {
-        display: grid;
-        grid-template-columns: 1fr 22px 1fr;
-        gap: 0;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        overflow: hidden;
-        margin-top: 10px;
-        background: var(--bg);
-      }
-      .mirror-outside {
-        padding: 14px;
-        background: var(--surface);
-      }
-      .mirror-glass {
-        background: repeating-linear-gradient(
-          -45deg,
-          #3b82f6,
-          #3b82f6 6px,
-          #1e3a8a 6px,
-          #1e3a8a 12px
-        );
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #ffffff;
-        font-size: 10px;
-        font-weight: 800;
-        writing-mode: vertical-rl;
-        text-orientation: mixed;
-        letter-spacing: 0.08em;
-        padding: 6px 0;
-      }
-      .mirror-inside {
-        padding: 14px;
-        background: var(--ts-bg);
-      }
-      .mirror-badge {
-        display: inline-block;
-        font-size: 11px;
-        font-weight: 700;
-        padding: 2px 8px;
-        border-radius: 999px;
-        margin-bottom: 8px;
-      }
-      .mirror-rule {
+      /* Slide 6: Code-first polarized glass Scope visual */
+      .scope-code {
         margin-top: 8px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--code-border);
+        background: var(--code-bg);
+        color: var(--code-fg);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12.5px;
+        line-height: 1.7;
+        overflow-x: auto;
+      }
+      .scope-room {
+        margin: 6px 0;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1.5px solid #3b82f6;
+        background: rgba(59, 130, 246, 0.14);
+      }
+      .scope-room-tag {
+        display: inline-block;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #93c5fd;
+        margin-bottom: 4px;
+      }
+      .scope-rules {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      @media (max-width: 640px) {
+        .scope-rules { grid-template-columns: 1fr; }
+      }
+      .scope-rule-pill {
         font-size: 12px;
-        padding: 6px 8px;
-        border-radius: 6px;
+        line-height: 1.4;
+        padding: 7px 10px;
+        border-radius: 8px;
         font-weight: 600;
       }
 
@@ -968,49 +959,46 @@ total = total + <span class="tok-num">500</span>; <span class="tok-cmt">// ahora
         <h2><code>null</code> vs. <code>undefined</code> y Scope (vidrio polarizado)</h2>
         <div class="grid-2">
           <div class="card accent-js">
-            <h3><code>null</code> vs. <code>undefined</code></h3>
-            <p>Los dos significan "no hay dato", pero por motivos distintos:</p>
+            <h3><code>null</code> vs. <code>undefined</code> (planilla de examen)</h3>
+            <p>Imaginá el casillero de la nota de un alumno:</p>
             <ul class="clean" style="margin-top: 8px;">
               <li>
+                <span class="num-badge">0</span>
+                <span><strong><code>0</code> (número real):</strong> rindió y se sacó cero.</span>
+              </li>
+              <li>
                 <span class="num-badge">U</span>
-                <span><strong><code>undefined</code> (sin asignar):</strong> creaste la variable pero todavía nadie le guardó nada.</span>
+                <span><strong><code>undefined</code> (sin corregir):</strong> casillero en blanco, nadie anotó nada todavía.</span>
               </li>
               <li>
                 <span class="num-badge">N</span>
-                <span><strong><code>null</code> (vacío a propósito):</strong> vos decidiste poner "vacío" explícitamente.</span>
+                <span><strong><code>null</code> (ausente):</strong> el profe puso una raya <code>—</code> a propósito porque no rindió.</span>
               </li>
             </ul>
-            <pre class="code-block" style="margin-top: 10px;"><code><span class="tok-kw">let</span> premio: <span class="tok-type">string</span> | <span class="tok-type">undefined</span>;      <span class="tok-cmt">// undefined</span>
-<span class="tok-kw">let</span> cupon: <span class="tok-type">string</span> | <span class="tok-type">null</span> = <span class="tok-kw">null</span>;     <span class="tok-cmt">// vacío intencional</span></code></pre>
+            <pre class="code-block" style="margin-top: 10px;"><code><span class="tok-kw">let</span> nota: <span class="tok-type">number</span> | <span class="tok-type">undefined</span>;        <span class="tok-cmt">// undefined (sin asignar)</span>
+<span class="tok-kw">let</span> ausente: <span class="tok-type">number</span> | <span class="tok-type">null</span> = <span class="tok-kw">null</span>;   <span class="tok-cmt">// null (vacío a propósito)</span></code></pre>
           </div>
 
           <div class="card accent-ts">
             <h3>Scope: habitación con vidrio polarizado</h3>
-            <p>Cada bloque <code>{ ... }</code> funciona como una habitación con <strong>espejo de un solo lado</strong>:</p>
-            <div class="mirror-diagram">
-              <div class="mirror-outside">
-                <span class="mirror-badge" style="background: var(--surface-2); color: var(--fg);">AFUERA</span>
-                <div style="font-size: 12.5px; line-height: 1.6;">
-                  <code>const nota = 8;</code><br />
-                  <code>let estado = "";</code>
-                </div>
-                <div class="mirror-rule" style="background: var(--err-bg); color: var(--err);">
-                  ✗ No puede ver lo que hay adentro → <code>console.log(bonus)</code> da error.
-                </div>
+            <p>Cada bloque <code>{ ... }</code> funciona como un <strong>espejo de un solo lado</strong>:</p>
+            <div class="scope-code">
+              <div><span class="tok-kw">const</span> nota: <span class="tok-type">number</span> = <span class="tok-num">8</span>;             <span class="tok-cmt">// AFUERA</span></div>
+              <div><span class="tok-kw">let</span> estado: <span class="tok-type">string</span> = <span class="tok-str">"Pendiente"</span>;  <span class="tok-cmt">// AFUERA</span></div>
+              <div style="margin-top: 6px;"><span class="tok-kw">if</span> (nota &gt;= <span class="tok-num">7</span>) {</div>
+              <div class="scope-room">
+                <div class="scope-room-tag">VIDRIO POLARIZADO · ADENTRO DEL { }</div>
+                <div>&nbsp;&nbsp;<span class="tok-kw">const</span> bonus: <span class="tok-type">number</span> = <span class="tok-num">1</span>;           <span class="tok-cmt">// nace acá adentro</span></div>
+                <div>&nbsp;&nbsp;estado = <span class="tok-str">"Aprobado"</span>;              <span class="tok-cmt">// ✓ ve y usa lo de afuera</span></div>
               </div>
-              <div class="mirror-glass">VIDRIO POLARIZADO</div>
-              <div class="mirror-inside">
-                <span class="mirror-badge" style="background: var(--ts); color: #ffffff;">ADENTRO { if / for }</span>
-                <div style="font-size: 12.5px; line-height: 1.6;">
-                  <code>const bonus = 1;</code><br />
-                  <code>estado = "Aprobado";</code>
-                </div>
-                <div class="mirror-rule" style="background: var(--ok-bg); color: var(--ok-fg);">
-                  ✓ Desde adentro SÍ ve y usa <code>nota</code> y <code>estado</code> de afuera.
-                </div>
-              </div>
+              <div>}</div>
+              <div style="margin-top: 6px;">console.log(estado);  <span class="tok-cmt">// ✓ "Aprobado"</span></div>
+              <div>console.log(<span class="tok-err">bonus</span>);   <span class="tok-cmt">// ✗ Error: afuera NO ve adentro</span></div>
             </div>
-            <p style="font-size: 12.5px; margin-top: 6px;">Además, apenas se cierra la llave <code>}</code>, todo lo declarado adentro deja de existir.</p>
+            <div class="scope-rules">
+              <div class="scope-rule-pill" style="background: var(--ok-bg); color: var(--ok-fg);">✓ Adentro ve y usa lo de afuera</div>
+              <div class="scope-rule-pill" style="background: var(--err-bg); color: var(--err);">✗ Afuera NO ve lo de adentro</div>
+            </div>
           </div>
         </div>
       </section>
