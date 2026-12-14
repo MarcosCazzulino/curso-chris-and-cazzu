@@ -1,0 +1,2114 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WTDev — Semana 3: DOM, HTTP, APIs REST, PokéAPI y Asincronía</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --surface: #fafafa;
+        --surface-2: #f4f4f5;
+        --hover: #efefef;
+        --border: #e5e5e5;
+        --border-strong: #d4d4d4;
+        --fg: #0a0a0a;
+        --muted: #525252;
+        --subtle: #737373;
+        --cta-bg: #0a0a0a;
+        --cta-fg: #ffffff;
+
+        --ts: #2563eb;
+        --ts-bg: #eff6ff;
+        --ts-border: #bfdbfe;
+
+        --node: #15803d;
+        --node-bg: #f0fdf4;
+        --node-border: #bbf7d0;
+
+        --js: #ca8a04;
+        --js-bg: #fefce8;
+        --js-border: #fef08a;
+
+        --err: #dc2626;
+        --err-bg: #fef2f2;
+        --err-border: #fecaca;
+
+        --ok-bg: #f0fdf4;
+        --ok-fg: #15803d;
+        --ok-border: #bbf7d0;
+
+        --warn-bg: #fffbeb;
+        --warn-fg: #b45309;
+        --warn-border: #fde68a;
+
+        --accent: #2563eb;
+        --code-bg: #0f1117;
+        --code-fg: #e5e7eb;
+        --code-border: #1f2430;
+        --code-muted: #9ca3af;
+      }
+
+      :root.dark {
+        --bg: #000000;
+        --surface: #0a0a0a;
+        --surface-2: #121212;
+        --hover: #1a1a1a;
+        --border: #222222;
+        --border-strong: #333333;
+        --fg: #f5f5f5;
+        --muted: #a3a3a3;
+        --subtle: #737373;
+        --cta-bg: #ffffff;
+        --cta-fg: #000000;
+
+        --ts: #60a5fa;
+        --ts-bg: #0b1629;
+        --ts-border: #1e3a5f;
+
+        --node: #4ade80;
+        --node-bg: #052e16;
+        --node-border: #14532d;
+
+        --js: #facc15;
+        --js-bg: #1c1806;
+        --js-border: #423306;
+
+        --err: #f87171;
+        --err-bg: #2a0a0a;
+        --err-border: #7f1d1d;
+
+        --ok-bg: #052e16;
+        --ok-fg: #86efac;
+        --ok-border: #14532d;
+
+        --warn-bg: #1c1405;
+        --warn-fg: #fcd34d;
+        --warn-border: #451a03;
+
+        --accent: #60a5fa;
+        --code-bg: #090b10;
+        --code-fg: #f3f4f6;
+        --code-border: #222733;
+        --code-muted: #9ca3af;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      @supports not selector(::-webkit-scrollbar) {
+        * { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+        pre.code-block { scrollbar-color: #2f3646 transparent; }
+      }
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background-color: var(--border-strong); border-radius: 999px; }
+      ::-webkit-scrollbar-thumb:hover { background-color: var(--subtle); }
+
+      html, body { height: 100%; }
+
+      body {
+        background: var(--bg);
+        color: var(--fg);
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      /* Progress bar */
+      .progress-track { height: 3px; width: 100%; background: var(--border); flex-shrink: 0; }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--fg));
+        transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      /* Header */
+      header {
+        height: 52px;
+        border-bottom: 1px solid var(--border);
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13px;
+        flex-shrink: 0;
+        background: var(--bg);
+        z-index: 10;
+      }
+      .brand { font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+      .brand-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); display: inline-block; }
+
+      .pill {
+        font-size: 11px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 3px 9px;
+        border-radius: 999px;
+      }
+      .pill-btn { cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+      .pill-btn:hover { background: var(--hover); border-color: var(--border-strong); }
+
+      .controls { display: flex; align-items: center; gap: 8px; }
+
+      button {
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 500;
+        border-radius: 7px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--fg);
+        padding: 6px 11px;
+        transition: background 0.15s, border-color 0.15s, opacity 0.15s, transform 0.1s;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      button:hover:not(:disabled) { background: var(--hover); border-color: var(--border-strong); }
+      button:active:not(:disabled) { transform: translateY(1px); }
+      button:disabled { opacity: 0.35; cursor: not-allowed; }
+      button.primary { background: var(--cta-bg); color: var(--cta-fg); border-color: transparent; }
+      button.primary:hover:not(:disabled) { opacity: 0.88; background: var(--cta-bg); }
+      button.chip { font-size: 11.5px; padding: 5px 11px; border-radius: 999px; }
+      button.chip.active { background: var(--cta-bg); color: var(--cta-fg); border-color: transparent; }
+
+      /* Main stage */
+      main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px 26px;
+        overflow-y: auto;
+      }
+      .slide { display: none; width: 100%; max-width: 980px; animation: fadeIn 0.22s ease; }
+      .slide.wide { max-width: 1160px; }
+      .slide.active { display: block; }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Typography */
+      .eyebrow {
+        font-size: 11.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: var(--accent);
+        margin-bottom: 6px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .eyebrow.err { color: var(--err); }
+      .eyebrow.ok { color: var(--node); }
+
+      h1 {
+        font-size: clamp(2.1rem, 4.3vw, 3.15rem);
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        font-weight: 800;
+        margin-bottom: 14px;
+      }
+      h2 {
+        font-size: clamp(1.34rem, 2.35vw, 1.88rem);
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        font-weight: 750;
+        margin-bottom: 7px;
+      }
+      .lead { font-size: 14.3px; line-height: 1.52; color: var(--muted); max-width: 84ch; }
+
+      /* Tags */
+      .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+      .tag {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--fg);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .tag.ts { color: var(--ts); background: var(--ts-bg); border-color: var(--ts-border); }
+      .tag.node { color: var(--node); background: var(--node-bg); border-color: var(--node-border); }
+      .tag.js { color: var(--js); background: var(--js-bg); border-color: var(--js-border); }
+      .tag.err { color: var(--err); background: var(--err-bg); border-color: var(--err-border); }
+
+      /* Analogy badge */
+      .analogy-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+        padding: 6px 13px;
+        border-radius: 9px;
+        border: 1px solid var(--ts-border);
+        background: var(--ts-bg);
+        color: var(--ts);
+        font-size: 12.8px;
+        font-weight: 600;
+      }
+
+      /* Grids & cards */
+      .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 13px; margin-top: 11px; }
+      .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 11px; margin-top: 11px; }
+      .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 10px; margin-top: 11px; }
+      .split-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 13px; align-items: stretch; }
+      .dom-layout { display: grid; grid-template-columns: 0.92fr 1.15fr 0.93fr; gap: 12px; align-items: stretch; margin-top: 10px; }
+      @media (max-width: 900px) {
+        .split-2, .dom-layout { grid-template-columns: 1fr; }
+      }
+
+      .card {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 12px;
+        padding: 13px 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .card.accent-ts { border-top: 3px solid var(--ts); }
+      .card.accent-node { border-top: 3px solid var(--node); }
+      .card.accent-js { border-top: 3px solid var(--js); }
+      .card.accent-err { border-top: 3px solid var(--err); }
+
+      .card h3 { font-size: 14.2px; font-weight: 650; }
+      .card p, .card li { font-size: 12.7px; line-height: 1.48; color: var(--muted); }
+      .card strong { color: var(--fg); }
+
+      .phase-num {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .phase-num.err { color: var(--err); }
+      .phase-num.node { color: var(--node); }
+      .phase-num.js { color: var(--js); }
+
+      /* Lists */
+      ul.clean { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-top: 9px; }
+      ul.clean li {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 9px;
+        padding: 8px 11px;
+        font-size: 12.8px;
+        line-height: 1.46;
+        color: var(--muted);
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+      }
+      ul.clean li strong { color: var(--fg); }
+
+      .num-badge {
+        flex-shrink: 0;
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        background: var(--cta-bg);
+        color: var(--cta-fg);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1px;
+      }
+
+      /* Code */
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.87em;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        padding: 1px 5px;
+        border-radius: 4px;
+        color: var(--fg);
+      }
+
+      pre.code-block {
+        margin-top: 5px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--code-border);
+        background: var(--code-bg);
+        color: var(--code-fg);
+        overflow-x: auto;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11.8px;
+        line-height: 1.54;
+      }
+      pre.code-block code {
+        background: transparent;
+        border: none;
+        padding: 0;
+        color: inherit;
+        font-size: inherit;
+      }
+      .tok-kw { color: #c084fc; }
+      .tok-type { color: #60a5fa; }
+      .tok-str { color: #86efac; }
+      .tok-num { color: #fbbf24; }
+      .tok-fn { color: #38bdf8; }
+      .tok-cmt { color: #6b7280; font-style: italic; }
+      .tok-err {
+        color: #fca5a5;
+        text-decoration: underline wavy #ef4444;
+        text-underline-offset: 3px;
+      }
+
+      /* Callouts */
+      .callout {
+        margin-top: 10px;
+        border-radius: 10px;
+        padding: 9px 13px;
+        font-size: 12.6px;
+        line-height: 1.48;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+      }
+      .callout strong { color: var(--fg); }
+      .callout.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-fg); }
+      .callout.warn strong { color: var(--warn-fg); }
+      .callout.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-fg); }
+      .callout.ok strong { color: var(--ok-fg); }
+      .callout.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err); }
+      .callout.err strong { color: var(--err); }
+
+      /* Interactive panels */
+      .sim-panel {
+        margin-top: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 12px;
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .sim-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+
+      /* Anatomy strip */
+      .anatomy-bar {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 11px;
+        border-radius: 12px;
+        border: 1px solid var(--code-border);
+        background: var(--code-bg);
+      }
+      .anat-part {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        flex: 1 1 150px;
+      }
+      .anat-code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12.2px;
+        font-weight: 700;
+        color: #f3f4f6;
+      }
+      .anat-desc { font-size: 11.3px; color: #9ca3af; line-height: 1.4; }
+
+      /* Visual Architecture Diagram (Slide 2 & Slide 6 CORS) */
+      .arch-diagram {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+        gap: 8px;
+        align-items: stretch;
+        margin-top: 12px;
+      }
+      @media (max-width: 860px) {
+        .arch-diagram { grid-template-columns: 1fr; }
+        .arch-arrow { transform: rotate(90deg); }
+      }
+      .arch-box {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 11px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .arch-icon { font-size: 20px; }
+      .arch-arrow {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--accent);
+        gap: 2px;
+      }
+
+      /* Visual DOM Tree (Slide 3) */
+      .dom-tree {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 11px 12px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11.8px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .dom-node {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 9px;
+        border-radius: 7px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--fg);
+        transition: all 0.2s ease;
+        width: fit-content;
+      }
+      .dom-branch {
+        margin-left: 16px;
+        padding-left: 12px;
+        border-left: 2px solid var(--border-strong);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .dom-node.hl-ts {
+        border-color: var(--ts);
+        background: var(--ts-bg);
+        color: var(--ts);
+        font-weight: 700;
+        box-shadow: 0 0 0 2px var(--ts-border);
+      }
+      .dom-node.hl-js {
+        border-color: var(--js);
+        background: var(--js-bg);
+        color: var(--js);
+        font-weight: 700;
+      }
+      .dom-node.hl-ok {
+        border-color: var(--node);
+        background: var(--node-bg);
+        color: var(--node);
+        font-weight: 700;
+        animation: fadeIn 0.25s ease;
+      }
+      .dom-tag-desc {
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+        font-size: 10.8px;
+        color: var(--subtle);
+        font-weight: 500;
+      }
+
+      /* CORS visual flow */
+      .cors-row {
+        display: grid;
+        grid-template-columns: 1fr auto 1.15fr auto 1fr;
+        gap: 8px;
+        align-items: center;
+        margin-top: 8px;
+      }
+      @media (max-width: 820px) { .cors-row { grid-template-columns: 1fr; } }
+      .cors-pill {
+        border: 1px solid var(--border);
+        background: var(--bg);
+        border-radius: 9px;
+        padding: 9px 11px;
+        font-size: 12px;
+        text-align: center;
+      }
+      .cors-pill strong { display: block; color: var(--fg); font-size: 12.5px; margin-bottom: 2px; }
+      .cors-pill.ok { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-fg); }
+      .cors-pill.ok strong { color: var(--ok-fg); }
+      .cors-pill.err { border-color: var(--err-border); background: var(--err-bg); color: var(--err); }
+      .cors-pill.err strong { color: var(--err); }
+
+      /* Promise Ticket visual */
+      .ticket-box {
+        border: 2px dashed var(--border-strong);
+        border-radius: 12px;
+        padding: 14px 16px;
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        transition: all 0.25s ease;
+      }
+      .ticket-box.pending { border-color: var(--js); background: var(--js-bg); }
+      .ticket-box.fulfilled { border-color: var(--node); background: var(--node-bg); border-style: solid; }
+      .ticket-box.rejected { border-color: var(--err); background: var(--err-bg); border-style: solid; }
+
+      /* Postman bar */
+      .postman-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 11px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+      }
+      .method-badge {
+        font-weight: 800;
+        padding: 3px 8px;
+        border-radius: 6px;
+        background: var(--node-bg);
+        color: var(--node);
+        border: 1px solid var(--node-border);
+      }
+      .status-badge {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11.3px;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 999px;
+      }
+      .status-badge.ok { background: var(--ok-bg); color: var(--ok-fg); border: 1px solid var(--ok-border); }
+      .status-badge.err { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-border); }
+      .status-badge.warn { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-border); }
+
+      /* UI Preview cards */
+      .ui-preview-box {
+        border: 1px solid var(--border);
+        background: var(--bg);
+        border-radius: 10px;
+        padding: 13px;
+        min-height: 165px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+      }
+      .mini-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        gap: 8px;
+      }
+      .mini-card {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 8px;
+        padding: 9px 11px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .mini-card strong { font-size: 12.5px; color: var(--fg); }
+      .mini-card span { font-size: 11.5px; color: var(--muted); }
+
+      /* API mini table */
+      table.clean-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 8px;
+        font-size: 12px;
+      }
+      table.clean-table th, table.clean-table td {
+        text-align: left;
+        padding: 6px 9px;
+        border-bottom: 1px solid var(--border);
+      }
+      table.clean-table th {
+        font-size: 10.8px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--subtle);
+        background: var(--surface);
+      }
+      table.clean-table td { color: var(--muted); }
+      table.clean-table td strong { color: var(--fg); }
+
+      /* Event Loop demo */
+      .loop-track {
+        height: 10px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        overflow: hidden;
+      }
+      .loop-bar {
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+        transition: width 0.12s linear;
+      }
+
+      /* Timeline lanes */
+      .lane-row {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 8px;
+        align-items: center;
+        font-size: 12px;
+      }
+      .lane-bar-wrap {
+        display: flex;
+        gap: 4px;
+        padding: 5px;
+        border-radius: 8px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+      }
+      .lane-seg {
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 600;
+        text-align: center;
+      }
+      .lane-seg.work { background: var(--ts-bg); color: var(--ts); border: 1px solid var(--ts-border); }
+      .lane-seg.wait { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-border); flex: 1; }
+      .lane-seg.free { background: var(--ok-bg); color: var(--ok-fg); border: 1px solid var(--ok-border); flex: 1; }
+
+      /* Placeholder for hidden bug */
+      .hidden-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        min-height: 140px;
+        border: 1px dashed var(--border-strong);
+        border-radius: 10px;
+        padding: 16px;
+        color: var(--subtle);
+        font-size: 13px;
+      }
+
+      /* Footer */
+      footer {
+        height: 48px;
+        border-top: 1px solid var(--border);
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--subtle);
+        flex-shrink: 0;
+        background: var(--bg);
+      }
+      .kbd {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--fg);
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+
+      /* Overview modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 50;
+      }
+      .modal-backdrop.open { display: flex; }
+      .modal {
+        width: 100%;
+        max-width: 800px;
+        max-height: 82vh;
+        overflow-y: auto;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .overview-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 8px;
+      }
+      .overview-item {
+        text-align: left;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 12px;
+        border-radius: 9px;
+        gap: 3px;
+      }
+      .overview-item.current { border-color: var(--accent); background: var(--ts-bg); }
+      .overview-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--accent); font-weight: 700; }
+      .overview-title { font-size: 12.1px; color: var(--fg); font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <header>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>WTDev · Bootcamp Full-Stack TS</span>
+        <span class="pill">Semana 3</span>
+      </div>
+      <div class="controls">
+        <button type="button" class="pill pill-btn" id="slideCounterBtn" title="Ver índice (G)">1 / 17</button>
+        <button type="button" id="themeBtn" title="Cambiar tema (T)">Tema</button>
+        <button type="button" id="fsBtn" title="Pantalla completa (F)">Pantalla</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- SLIDE 1: PORTADA -->
+      <section class="slide active" data-title="Portada — Semana 3">
+        <span class="eyebrow">Fase 1 · Semana 3 · Antes del Examen Eliminatorio 1</span>
+        <h1>DOM, HTTP, APIs REST,<br />Postman y Asincronía</h1>
+        <p class="lead">
+          Hasta hoy tus datos vivían quietos en un archivo local (<code>datos.json</code>).
+          Hoy damos el salto a Internet real: cómo habla tu navegador con un servidor,
+          qué es el <strong>DOM</strong>, cómo probar APIs en <strong>Postman</strong> y <strong>Swagger</strong>,
+          y cómo traer datos reales con <code>fetch()</code>, <code>Promise&lt;T&gt;</code>, <code>async / await</code> y <code>try / catch</code>.
+        </p>
+        <div class="hero-tags">
+          <span class="tag ts">DOM (Árbol de Nodos)</span>
+          <span class="tag node">HTTP + Status Codes + CORS</span>
+          <span class="tag js">Postman + OpenAPI / Swagger</span>
+          <span class="tag ts">Asincronía + Promise&lt;T&gt;</span>
+          <span class="tag err">try / catch (¡Nuevo!) + fetch()</span>
+        </div>
+        <div class="callout ok" style="margin-top: 20px;">
+          <strong>Tu elección esta semana:</strong> en clase usamos <strong>PokéAPI</strong> como guía común paso a paso,
+          pero en tu entregable <strong>podés elegir la API pública que más te guste</strong> (hay 6 APIs verificadas en <code>consigna.md</code>).
+        </div>
+      </section>
+
+      <!-- SLIDE 2: CLIENTE VS SERVIDOR (ARQUITECTURA COMPLETA) -->
+      <section class="slide wide" data-title="Cliente vs. Servidor (Arquitectura Web)">
+        <span class="eyebrow">Arquitectura Web · Paso 1</span>
+        <h2>¿Cómo viaja un dato en Internet? (El Restaurante)</h2>
+        <div class="analogy-pill">🍽️ Analogía: Tu Navegador = Salón · HTTP = Mozo · API REST = Cocina · Base de Datos = Heladera</div>
+
+        <div class="arch-diagram">
+          <div class="arch-box card accent-ts">
+            <span class="arch-icon">💻</span>
+            <span class="phase-num">1. Frontend (Cliente)</span>
+            <h3>Tu Navegador</h3>
+            <p>Corre en tu compu o celular (HTML, CSS, TS). Muestra la pantalla y envía pedidos cuando hacés clic en <strong>Buscar</strong>.</p>
+          </div>
+          <div class="arch-arrow">
+            <span>Request →</span>
+            <span>← JSON</span>
+          </div>
+          <div class="arch-box card accent-js">
+            <span class="arch-icon">🌐</span>
+            <span class="phase-num js">2. Protocolo HTTP</span>
+            <h3>El Mozo</h3>
+            <p>Lleva el pedido (<code>GET /pokemon/pikachu</code>) por Internet y vuelve con un código (<code>200</code> o <code>404</code>) y datos JSON.</p>
+          </div>
+          <div class="arch-arrow">
+            <span>Llega →</span>
+            <span>← Responde</span>
+          </div>
+          <div class="arch-box card accent-node">
+            <span class="arch-icon">⚙️</span>
+            <span class="phase-num node">3. Backend (API REST)</span>
+            <h3>La Cocina (ej. PokéAPI)</h3>
+            <p>Computadora encendida 24/7. Recibe tu URL, valida reglas y decide qué datos devolverte (en Semana 10 armás la tuya con Express).</p>
+          </div>
+          <div class="arch-arrow">
+            <span>Consulta →</span>
+            <span>← Filas</span>
+          </div>
+          <div class="arch-box card">
+            <span class="arch-icon">🗄️</span>
+            <span class="phase-num">4. Base de Datos</span>
+            <h3>La Heladera</h3>
+            <p>Donde viven guardados los 1.300+ Pokémon reales (en Semana 6 vas a usar PostgreSQL en Supabase).</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Pregunta de examen: ¿Por qué tu navegador NO se conecta directo a la Base de Datos?</strong>
+          Igual que un cliente del restaurante no entra a la cocina: por <strong>seguridad</strong> (nunca exponer contraseñas ni dejar que cualquiera borre datos) y para centralizar reglas de negocio.
+        </div>
+      </section>
+
+      <!-- SLIDE 3: EL DOM VISUAL E INTERACTIVO -->
+      <section class="slide wide" data-title="El DOM: Árbol Gráfico Interactivo">
+        <span class="eyebrow">Arquitectura Web · Paso 2 · Gráfico Interactivo</span>
+        <h2>¿Qué es el DOM? El puente entre tu HTML y tu TypeScript</h2>
+        <p class="lead">
+          El navegador lee el texto de tu <code>index.html</code> y construye en memoria un <strong>árbol de cajas conectadas (nodos)</strong> llamado <strong>DOM</strong> (<em>Document Object Model</em>). TypeScript no edita el archivo HTML en el disco: <strong>toca ese árbol vivo</strong>.
+        </p>
+
+        <div class="sim-toolbar" style="margin-top: 8px;">
+          <div class="chip-group" id="domControls">
+            <button type="button" class="chip active" data-step="0">0. Estado inicial</button>
+            <button type="button" class="chip" data-step="1">1. querySelector('#grilla')</button>
+            <button type="button" class="chip" data-step="2">2. addEventListener('submit')</button>
+            <button type="button" class="chip" data-step="3">3. createElement('article') ✨</button>
+          </div>
+          <span class="pill">DevTools (F12) → Elements</span>
+        </div>
+
+        <div class="dom-layout">
+          <div>
+            <span class="phase-num">1. Tu archivo index.html</span>
+            <pre class="code-block" style="min-height: 225px;"><code>&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Pokédex&lt;/h1&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;form id="form"&gt;
+      &lt;input id="buscar" /&gt;
+      &lt;button&gt;Buscar&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;div id="grilla"&gt;
+      <span id="domHtmlExtra" class="tok-cmt">&lt;!-- vacío al inicio --&gt;</span>
+    &lt;/div&gt;
+  &lt;/main&gt;
+&lt;/body&gt;</code></pre>
+          </div>
+
+          <div>
+            <span class="phase-num node">2. Árbol del DOM en memoria</span>
+            <div class="dom-tree" style="min-height: 225px; margin-top: 5px;">
+              <div class="dom-node" id="node-body">&lt;body&gt; <span class="dom-tag-desc">raíz visible</span></div>
+              <div class="dom-branch">
+                <div class="dom-node" id="node-header">&lt;header&gt; → &lt;h1&gt; "Pokédex"</div>
+                <div class="dom-node" id="node-main">&lt;main&gt;</div>
+                <div class="dom-branch">
+                  <div class="dom-node" id="node-form">&lt;form id="form"&gt; <span class="dom-tag-desc">(input + botón)</span></div>
+                  <div class="dom-node" id="node-grilla">&lt;div id="grilla"&gt;</div>
+                  <div class="dom-branch" id="node-grilla-children" style="display: none;">
+                    <div class="dom-node hl-ok">&lt;article&gt; ⚡ Pikachu (#25)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card accent-ts" style="justify-content: space-between;">
+            <div>
+              <span class="phase-num">3. Qué hace tu código TS</span>
+              <h3 id="domStepTitle" style="margin-top: 3px;">El árbol espera acciones</h3>
+              <p id="domStepDesc" style="margin-top: 4px;"></p>
+              <pre class="code-block" id="domStepCode" style="margin-top: 8px;"></pre>
+            </div>
+            <div class="callout" style="margin-top: 6px; font-size: 11.8px;">
+              <strong>Puente a Semana 5:</strong> esto ya está hecho por vos en <code>web-starter/src/ui.ts</code>. En React dejás de crear nodos a mano.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: ANATOMÍA DE UNA URL + VERBOS HTTP -->
+      <section class="slide wide" data-title="Anatomía de URL, Verbos y Headers">
+        <span class="eyebrow">Protocolo HTTP · Paso 1</span>
+        <h2>Anatomía de una URL y los 4 Verbos HTTP</h2>
+        <p class="lead">
+          Una URL es la dirección exacta del pedido que le mandás a la cocina. Fijate la diferencia entre <strong>Path Param</strong> y <strong>Query Param</strong> en PokéAPI:
+        </p>
+
+        <div class="anatomy-bar">
+          <div class="anat-part">
+            <span class="anat-code" style="color: #86efac;">https://</span>
+            <span class="anat-desc"><strong>Protocolo:</strong> HTTP cifrado y seguro.</span>
+          </div>
+          <div class="anat-part">
+            <span class="anat-code" style="color: #60a5fa;">pokeapi.co</span>
+            <span class="anat-desc"><strong>Host / Dominio:</strong> a qué servidor le golpeás la puerta.</span>
+          </div>
+          <div class="anat-part">
+            <span class="anat-code" style="color: #fbbf24;">/api/v2/pokemon/pikachu</span>
+            <span class="anat-desc"><strong>Path + Path Param:</strong> pedís <strong>1 recurso puntual</strong> (<code>/pikachu</code> o <code>/25</code>).</span>
+          </div>
+          <div class="anat-part">
+            <span class="anat-code" style="color: #c084fc;">?limit=12&amp;offset=0</span>
+            <span class="anat-desc"><strong>Query Params:</strong> filtros para listas. Empiezan con <code>?</code> y se suman con <code>&amp;</code>.</span>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="card accent-node">
+            <span class="phase-num node">GET</span>
+            <h3>Leer datos</h3>
+            <p>Pedir 1 recurso o una lista. <strong>No lleva body</strong>. Es el que usamos hoy.</p>
+          </div>
+          <div class="card accent-ts">
+            <span class="phase-num">POST</span>
+            <h3>Crear datos</h3>
+            <p>Enviar un JSON nuevo en el body (ej. crear turno o usuario).</p>
+          </div>
+          <div class="card accent-js">
+            <span class="phase-num js">PUT / PATCH</span>
+            <h3>Actualizar</h3>
+            <p>Modificar un recurso existente (entero o solo algunos campos).</p>
+          </div>
+          <div class="card accent-err">
+            <span class="phase-num err">DELETE</span>
+            <h3>Eliminar</h3>
+            <p>Borrar un recurso específico por su ID.</p>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <strong>Headers (etiquetas del paquete):</strong> metadatos como <code>Content-Type: application/json</code> o <code>Authorization: Bearer &lt;token&gt;</code>.
+          Y al meter texto del usuario en una URL, usá siempre <code>encodeURIComponent(texto)</code> para que espacios o tildes no la rompan.
+        </div>
+      </section>
+
+      <!-- SLIDE 5: STATUS CODES INTERACTIVO -->
+      <section class="slide wide" data-title="Status Codes HTTP (Interactivo)">
+        <span class="eyebrow">Protocolo HTTP · Paso 2 · Interactivo</span>
+        <h2>Códigos de Estado HTTP (Status Codes)</h2>
+        <p class="lead">
+          El servidor contesta siempre con un número de 3 dígitos. Memorizá las 3 familias:
+          <strong><code>2xx</code></strong> = todo bien · <strong><code>4xx</code></strong> = error del cliente (tu pedido) · <strong><code>5xx</code></strong> = error del servidor (la cocina).
+        </p>
+
+        <div class="sim-panel">
+          <div class="sim-toolbar">
+            <strong>Explorador de Status Codes (clic para ver significado y ejemplo):</strong>
+            <div class="chip-group" id="statusChips">
+              <button type="button" class="chip active" data-code="200">200 OK</button>
+              <button type="button" class="chip" data-code="201">201 Created</button>
+              <button type="button" class="chip" data-code="400">400 Bad Request</button>
+              <button type="button" class="chip" data-code="401">401 Unauthorized</button>
+              <button type="button" class="chip" data-code="403">403 Forbidden</button>
+              <button type="button" class="chip" data-code="404">404 Not Found</button>
+              <button type="button" class="chip" data-code="500">500 Server Error</button>
+            </div>
+          </div>
+          <div id="statusDetail" class="card" style="background: var(--bg);"></div>
+        </div>
+
+        <div class="callout ok">
+          <strong>Pregunta fija de Examen 1 y entrevistas:</strong>
+          <code>401 Unauthorized</code> = <em>"No sé quién sos"</em> (te falta login/token).
+          <code>403 Forbidden</code> = <em>"Sé quién sos, pero tu rol no tiene permiso"</em> (ej. cliente entrando al panel de admin).
+        </div>
+      </section>
+
+      <!-- SLIDE 6: CORS EXPLICADO VISUALMENTE EN CRIOLLO -->
+      <section class="slide wide" data-title="¿Qué es CORS? (Diagrama Visual)">
+        <span class="eyebrow">Seguridad del Navegador · Explicado en Criollo</span>
+        <h2>¿Qué es CORS? El Patovica del Navegador</h2>
+        <div class="analogy-pill">🛡️ Analogía: Tu web vive en una casa (<code>localhost:5173</code>). Chrome revisa si la otra casa te deja entrar.</div>
+
+        <p class="lead" style="margin-top: 8px;">
+          Por seguridad, cuando una web intenta pedir datos a <strong>otro dominio distinto al suyo</strong>,
+          <strong>el navegador (Chrome/Brave)</strong> verifica si ese servidor le dio permiso explícito en sus headers.
+        </p>
+
+        <div class="grid-2">
+          <div class="card accent-node">
+            <span class="phase-num node">✅ Escenario A · PokéAPI (CORS abierto)</span>
+            <div class="cors-row">
+              <div class="cors-pill"><strong>Tu Web</strong><code>localhost:5173</code></div>
+              <div class="arch-arrow">→</div>
+              <div class="cors-pill"><strong>🛡️ Chrome pregunta</strong>¿Aceptás pedidos de afuera?</div>
+              <div class="arch-arrow">→</div>
+              <div class="cors-pill ok"><strong>PokéAPI responde</strong><code>Allow-Origin: *</code><br />"¡Pasa cualquiera!" ✅</div>
+            </div>
+            <p style="margin-top: 6px;">Chrome ve el permiso en el header y <strong>le entrega el JSON a tu código</strong>.</p>
+          </div>
+
+          <div class="card accent-err">
+            <span class="phase-num err">❌ Escenario B · API privada (Sin CORS)</span>
+            <div class="cors-row">
+              <div class="cors-pill"><strong>Tu Web</strong><code>localhost:5173</code></div>
+              <div class="arch-arrow">→</div>
+              <div class="cors-pill"><strong>🛡️ Chrome pregunta</strong>¿Aceptás pedidos de afuera?</div>
+              <div class="arch-arrow">→</div>
+              <div class="cors-pill err"><strong>API privada</strong>No manda ese header ❌</div>
+            </div>
+            <p style="margin-top: 6px;"><strong>Chrome bloquea la respuesta</strong> y tira <code>blocked by CORS policy</code> en la consola.</p>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <strong>¡Dato clave que siempre sorprende!</strong> ¿Por qué una API sin CORS <strong>SÍ anda en Postman o en <code>node api-consola.ts</code></strong>, pero falla en Chrome?
+          Porque <strong>CORS es una regla solo de los navegadores web</strong> (Postman y Node no tienen ese "patovica"). En Semana 10 vas a configurar CORS en tu propio backend Express.
+        </div>
+      </section>
+
+      <!-- SLIDE 7: MINI-POSTMAN (POKÉAPI) + OPENAPI / SWAGGER -->
+      <section class="slide wide" data-title="Postman (PokéAPI) y OpenAPI / Swagger">
+        <span class="eyebrow">Herramientas de la Industria · Interactivo</span>
+        <h2>Antes de escribir código: Postman y OpenAPI / Swagger</h2>
+        <p class="lead">
+          Nunca adivines cómo viene el JSON de una API. Primero probás los endpoints en <strong>Postman</strong> y mirás qué campos exactos devuelve.
+        </p>
+
+        <div class="split-2" style="margin-top: 10px;">
+          <div class="sim-panel" style="margin-top: 0;">
+            <div class="sim-toolbar">
+              <strong>Simulador Postman (PokéAPI real)</strong>
+              <span id="pmStatus" class="status-badge ok">200 OK</span>
+            </div>
+            <div class="chip-group" id="pmPresets">
+              <button type="button" class="chip active" data-req="pikachu">GET /pokemon/pikachu</button>
+              <button type="button" class="chip" data-req="list">GET /pokemon?limit=12</button>
+              <button type="button" class="chip" data-req="notfound">GET /noexiste999 (404)</button>
+            </div>
+            <div class="postman-bar">
+              <span class="method-badge">GET</span>
+              <span id="pmUrl" style="word-break: break-all;">https://pokeapi.co/api/v2/pokemon/pikachu</span>
+            </div>
+            <div style="font-size: 11.8px; color: var(--muted);">
+              Headers: <code>Content-Type: application/json</code> · <code>Access-Control-Allow-Origin: *</code>
+            </div>
+            <pre class="code-block" id="pmBody" style="max-height: 205px; margin-top: 0;"></pre>
+          </div>
+
+          <div class="card accent-ts" style="justify-content: space-between;">
+            <div>
+              <span class="phase-num">Contrato interactivo</span>
+              <h3>¿Qué es OpenAPI / Swagger?</h3>
+              <p style="margin-top: 4px;">
+                <strong>OpenAPI</strong> es el estándar que describe las rutas, parámetros y respuestas de una API.
+                <strong>Swagger UI</strong> convierte ese contrato en una web con el botón <strong>"Try it out"</strong>
+                (demo real en vivo: <code>api.spaceflightnewsapi.net/v4/docs/</code>).
+              </p>
+              <ul class="clean" style="margin-top: 8px;">
+                <li><span class="num-badge">1</span><div>Probá un <code>200</code> y un <code>404</code> en Postman.</div></li>
+                <li><span class="num-badge">2</span><div><strong>¡No hace falta tipar todo!</strong> PokéAPI trae 20+ campos; en tu <code>interface</code> solo declarás los 4 o 5 que vas a usar.</div></li>
+                <li><span class="num-badge">3</span><div>Respetá los nombres exactos del JSON (<code>name</code>, no <code>nombre</code>).</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: ASINCRONÍA EN CRIOLLO + EVENT LOOP + ORDEN 1->2->3 -->
+      <section class="slide wide" data-title="Asincronía: Síncrono vs. Asíncrono">
+        <span class="eyebrow">Asincronía · Paso 1 · Visual e Interactivo</span>
+        <h2>¿Por qué existe la Asincronía? (Sin enredos)</h2>
+        <p class="lead">
+          JavaScript tiene <strong>1 solo trabajador (<em>single-thread</em>)</strong>: puede hacer una sola cosa a la vez.
+          En Semanas 1 y 2 todo era instantáneo (<strong>síncrono</strong>). Pero pedir datos a Internet tarda tiempo.
+        </p>
+
+        <div class="card" style="margin-top: 10px; gap: 8px;">
+          <div class="lane-row">
+            <strong>❌ Síncrono:</strong>
+            <div class="lane-bar-wrap">
+              <div class="lane-seg work">Pedir a PokéAPI</div>
+              <div class="lane-seg wait">🥶 TODO CONGELADO esperando Internet (ni scroll ni clics)...</div>
+              <div class="lane-seg work">Mostrar Pikachu</div>
+            </div>
+          </div>
+          <div class="lane-row">
+            <strong>✅ Asíncrono:</strong>
+            <div class="lane-bar-wrap">
+              <div class="lane-seg work">Mandar pedido</div>
+              <div class="lane-seg free">👍 Pantalla viva (podés scrollear/cliquear) mientras viaja el pedido</div>
+              <div class="lane-seg work">Event Loop avisa → Mostrar</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-2" style="margin-top: 10px;">
+          <div class="sim-panel" style="margin-top: 0;">
+            <div class="sim-toolbar">
+              <div class="chip-group">
+                <button type="button" class="primary" id="btnRunAsync">✅ Probar Asíncrono (1.5s)</button>
+                <button type="button" id="btnRunSync">❌ Probar Bloqueo (1.5s)</button>
+                <button type="button" id="btnClickTest">👆 Clics: <span id="clickCount">0</span></button>
+              </div>
+              <span id="loopState" class="pill">Listo</span>
+            </div>
+            <div class="loop-track"><div class="loop-bar" id="loopBar"></div></div>
+            <div id="loopLog" class="callout" style="margin-top: 0;">
+              Apretá un botón y cliqueá varias veces en <strong>"Clics"</strong> para sentir la diferencia.
+            </div>
+          </div>
+
+          <div class="card accent-js">
+            <span class="phase-num js">Consecuencia real: ¿en qué orden imprime?</span>
+            <pre class="code-block" style="margin-top: 2px;"><code>console.log(<span class="tok-str">"1. Arranca el programa"</span>);
+
+<span class="tok-kw">async function</span> <span class="tok-fn">pedir</span>(): <span class="tok-type">Promise</span>&lt;<span class="tok-type">void</span>&gt; {
+  <span class="tok-kw">await</span> <span class="tok-fn">fetch</span>(<span class="tok-str">"https://pokeapi.co/api/v2/pokemon/pikachu"</span>);
+  console.log(<span class="tok-str">"3. ¡Llegó Pikachu desde Internet!"</span>);
+}
+
+<span class="tok-fn">pedir</span>();
+console.log(<span class="tok-str">"2. El resto sigue corriendo sin esperar"</span>);</code></pre>
+            <p><strong>Salida real:</strong> <code>1</code> → <code>2</code> → <code>3</code>. <code>await</code> pausa <em>solo</em> esa función, no toda la app.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: PROMESAS EN PROFUNDIDAD (SIMULADOR DE TICKET) -->
+      <section class="slide wide" data-title="¿Qué es una Promesa (Promise<T>)?">
+        <span class="eyebrow">Asincronía · Paso 2 · Simulador de Ticket</span>
+        <h2>¿Qué es una Promesa (<code>Promise&lt;T&gt;</code>)? El Ticket de Pedido</h2>
+        <div class="analogy-pill">🎫 Analogía: Pedís una hamburguesa → no te la dan en el acto, te dan un TICKET con número.</div>
+
+        <p class="lead" style="margin-top: 8px;">
+          Cuando llamás a <code>fetch(url)</code>, JavaScript no tiene el Pikachu todavía: te entrega en mano un <strong>ticket</strong> llamado <strong>Promesa (<code>Promise&lt;T&gt;</code>)</strong>. Ese ticket siempre pasa por uno de estos <strong>3 estados</strong>:
+        </p>
+
+        <div class="sim-panel">
+          <div class="sim-toolbar">
+            <div class="chip-group">
+              <button type="button" class="primary" id="btnPromOk">⚡ Pedir Pikachu (termina Fulfilled)</button>
+              <button type="button" id="btnPromFail">📡 Pedir sin Wi-Fi (termina Rejected)</button>
+              <button type="button" id="btnPromReset">↺ Reiniciar ticket</button>
+            </div>
+            <span id="promBadge" class="status-badge warn">Esperando tu clic</span>
+          </div>
+
+          <div class="split-2">
+            <div id="ticketBox" class="ticket-box">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>🎫 Ticket: <code>Promise&lt;Pokemon&gt;</code></strong>
+                <span id="ticketStateLabel" class="pill">Sin disparar</span>
+              </div>
+              <div id="ticketMsg" style="font-size: 13px; color: var(--muted);">
+                Hacé clic arriba para disparar una Promesa y ver cómo cambia de estado en tiempo real.
+              </div>
+            </div>
+
+            <div class="grid-3" style="margin-top: 0;">
+              <div class="card accent-js" style="padding: 10px 12px;">
+                <span class="phase-num js">1. Pending</span>
+                <p><strong>En cocina.</strong> Todavía viaja por Internet. Si imprimís sin <code>await</code> ves <code>Promise { &lt;pending&gt; }</code>.</p>
+              </div>
+              <div class="card accent-node" style="padding: 10px 12px;">
+                <span class="phase-num node">2. Fulfilled</span>
+                <p><strong>¡Listo!</strong> Llegó el dato de tipo <code>T</code>. <code>await</code> abre el ticket y te lo entrega.</p>
+              </div>
+              <div class="card accent-err" style="padding: 10px 12px;">
+                <span class="phase-num err">3. Rejected</span>
+                <p><strong>Falló.</strong> Se cortó la red o lanzamos error. Salta directo al <code>catch</code>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Dato para cuando leas documentación:</strong> antes se usaba <code>fetch(url).then(...).catch(...)</code>. Hoy usamos <strong><code>async / await</code></strong> porque es mucho más legible, pero <strong>por debajo son exactamente las mismas Promesas</strong>.
+        </div>
+      </section>
+
+      <!-- SLIDE 10: ASYNC / AWAIT Y DOBLE AWAIT -->
+      <section class="slide wide" data-title="async / await y por qué hay DOS await">
+        <span class="eyebrow">Asincronía · Paso 3</span>
+        <h2>Cómo se escribe <code>async / await</code> (y por qué hay DOS <code>await</code>)</h2>
+        <p class="lead">
+          <code>await</code> significa literalmente <strong>"quedate esperando a que este ticket salga de la cocina y dame lo que trae adentro"</strong>.
+        </p>
+
+        <div class="anatomy-bar">
+          <div class="anat-part">
+            <span class="anat-code" style="color: #c084fc;">async function</span>
+            <span class="anat-desc">Obligatorio para poder usar <code>await</code> adentro. Toda función <code>async</code> devuelve siempre una <code>Promise</code>.</span>
+          </div>
+          <div class="anat-part">
+            <span class="anat-code" style="color: #60a5fa;">: Promise&lt;Pokemon&gt;</span>
+            <span class="anat-desc">Avisa qué tipo de dato va a entregar cuando el ticket se cumpla.</span>
+          </div>
+          <div class="anat-part">
+            <span class="anat-code" style="color: #38bdf8;">1° await fetch(url)</span>
+            <span class="anat-desc"><strong>Llega el sobre cerrado:</strong> ya tenés <code>res.status</code> (200/404) y <code>res.ok</code>.</span>
+          </div>
+          <div class="anat-part">
+            <span class="anat-code" style="color: #86efac;">2° await res.json()</span>
+            <span class="anat-desc"><strong>Abrís el sobre:</strong> descarga y convierte el JSON a objeto TS (también tarda, por eso lleva <code>await</code>).</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card accent-ts">
+            <span class="phase-num">Regla 1 · ¿Dónde va <code>await</code>?</span>
+            <p>Solo podés escribir <code>await</code> <strong>adentro</strong> de una función marcada con <code>async</code>. Si lo ponés en una función común, VS Code te frena en rojo.</p>
+          </div>
+          <div class="card accent-js">
+            <span class="phase-num js">Regla 2 · El "contagio <code>async</code>"</span>
+            <p>Si <code>buscarPokemon()</code> es <code>async</code>, devuelve una <code>Promise&lt;Pokemon&gt;</code>. Quien la llame también tiene que usar <strong><code>await buscarPokemon("pikachu")</code></strong> para sacar el objeto del ticket.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: TRY / CATCH Y THROW DESDE CERO (NUEVO!) -->
+      <section class="slide wide" data-title="¡Nuevo! try / catch y throw desde cero">
+        <span class="eyebrow err">Herramienta Nueva de Semana 3 · Desde Cero</span>
+        <h2><code>try / catch</code> y <code>throw</code>: La Red de Seguridad</h2>
+        <div class="analogy-pill">🎪 Analogía: Un trapecista haciendo un salto peligroso con una red de seguridad abajo.</div>
+
+        <p class="lead" style="margin-top: 8px;">
+          Cuando pedís cosas a Internet, <strong>algo siempre puede salir mal</strong> (sin Wi-Fi, Pokémon inexistente, servidor caído). Sin <code>try / catch</code>, el programa entero explota y se cierra.
+        </p>
+
+        <div class="split-2" style="margin-top: 10px;">
+          <pre class="code-block" style="margin-top: 0;"><code><span class="tok-kw">try</span> {
+  <span class="tok-cmt">// 1. ZONA PROTEGIDA: "Intentá hacer esto..."</span>
+  <span class="tok-kw">const</span> pokemon = <span class="tok-kw">await</span> <span class="tok-fn">buscarPokemon</span>(<span class="tok-str">"noexiste999"</span>);
+
+  <span class="tok-cmt">// Si la línea de arriba falla, ESTA línea se saltea:</span>
+  console.log(<span class="tok-str">"Encontrado:"</span>, pokemon.name);
+} <span class="tok-kw">catch</span> (error: <span class="tok-type">unknown</span>) {
+  <span class="tok-cmt">// 2. RED DE SEGURIDAD: solo entra si algo falló arriba</span>
+  <span class="tok-kw">const</span> mensaje =
+    error <span class="tok-kw">instanceof</span> <span class="tok-type">Error</span> ? error.message : <span class="tok-str">"Error inesperado"</span>;
+  console.error(<span class="tok-str">"❌ Falló:"</span>, mensaje);
+}</code></pre>
+
+          <div class="card accent-node" style="justify-content: space-between;">
+            <div>
+              <span class="phase-num node">Las 3 piezas explicadas</span>
+              <ul class="clean" style="margin-top: 6px;">
+                <li><span class="num-badge">1</span><div><strong><code>try { ... }</code>:</strong> corre el código normal. Si todo sale bien, <strong>saltea el <code>catch</code></strong> y sigue.</div></li>
+                <li><span class="num-badge">2</span><div><strong><code>throw new Error("...")</code>:</strong> es tu <em>botón de emergencia</em>. Frena la función en seco y salta directo al <code>catch</code> con ese mensaje.</div></li>
+                <li><span class="num-badge">3</span><div><strong><code>catch (error: unknown)</code>:</strong> atrapa el error sin romper el programa. Usamos <code>error instanceof Error</code> para leer <code>error.message</code> con tipado seguro (sin <code>any</code>).</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: LA TRAMPA DE FETCH + RESPONSE.OK -->
+      <section class="slide wide" data-title="La trampa de fetch() + response.ok">
+        <span class="eyebrow err">Regla de Oro de HTTP en JavaScript</span>
+        <h2>La trampa clásica: <code>fetch()</code> NO falla con 404 ni 500</h2>
+        <p class="lead">
+          Ahora que conocés <code>try / catch</code> y <code>throw</code>, mirá la trampa #1 de JavaScript:
+          para <code>fetch()</code>, si PokéAPI responde <code>404</code>, el mozo volvió bien — <strong>NO salta solo al <code>catch</code></strong>.
+          Por eso apretamos nosotros el botón de emergencia con <code>if (!response.ok)</code>.
+        </p>
+
+        <div class="grid-2">
+          <div class="card accent-err">
+            <span class="phase-num err">❌ Incompleto (trampa clásica)</span>
+            <h3>Solo <code>try / catch</code> sin validar <code>res.ok</code></h3>
+            <pre class="code-block"><code><span class="tok-kw">try</span> {
+  <span class="tok-kw">const</span> res = <span class="tok-kw">await</span> <span class="tok-fn">fetch</span>(<span class="tok-str">".../pokemon/noexiste999"</span>);
+  <span class="tok-cmt">// res.status es 404, pero NO saltó al catch!</span>
+  <span class="tok-kw">const</span> p = (<span class="tok-kw">await</span> res.<span class="tok-fn">json</span>()) <span class="tok-kw">as</span> <span class="tok-type">Pokemon</span>;
+  console.log(p.types.<span class="tok-fn">map</span>(...)); <span class="tok-cmt">// 💥 Crash!</span>
+} <span class="tok-kw">catch</span> (error) { ... }</code></pre>
+          </div>
+
+          <div class="card accent-node">
+            <span class="phase-num node">✅ Correcto (doble defensa)</span>
+            <h3>Chequear <code>if (!res.ok)</code> + <code>throw</code> ANTES de <code>.json()</code></h3>
+            <pre class="code-block"><code><span class="tok-kw">const</span> res = <span class="tok-kw">await</span> <span class="tok-fn">fetch</span>(url);
+
+<span class="tok-cmt">// res.ok es true solo para códigos 200–299:</span>
+<span class="tok-kw">if</span> (!res.ok) {
+  <span class="tok-kw">throw new</span> <span class="tok-type">Error</span>(<span class="tok-str">`Error HTTP ${res.status}`</span>);
+}
+
+<span class="tok-kw">const</span> p = (<span class="tok-kw">await</span> res.<span class="tok-fn">json</span>()) <span class="tok-kw">as</span> <span class="tok-type">Pokemon</span>;</code></pre>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <strong>Honestidad sobre <code>as Pokemon</code>:</strong> TypeScript desaparece al correr el programa — <code>as Pokemon</code> le avisa a VS Code qué forma viste en Postman, pero <strong>NO valida el JSON en tiempo de ejecución</strong>. Por eso chequear <code>if (!res.ok)</code> antes es obligatorio.
+        </div>
+      </section>
+
+      <!-- SLIDE 13: SIMULADOR 4 ESTADOS DE UI (POKÉAPI) -->
+      <section class="slide wide" data-title="Simulador: Los 4 Estados de toda UI">
+        <span class="eyebrow">Experiencia de Usuario · Interactivo</span>
+        <h2>Los 4 estados obligatorios de toda pantalla con API</h2>
+        <p class="lead">
+          Desde hoy (y durante todo React en Fase 2), toda pantalla que consulta una API contempla 4 estados:
+          <strong>Loading</strong>, <strong>Data</strong>, <strong>Empty</strong> y <strong>Error</strong>.
+        </p>
+
+        <div class="sim-panel">
+          <div class="sim-toolbar">
+            <div class="chip-group" id="uiStateChips">
+              <button type="button" class="chip active" data-scene="data">✓ 200 OK (Data)</button>
+              <button type="button" class="chip" data-scene="empty">○ Sin resultados (Empty)</button>
+              <button type="button" class="chip" data-scene="404">✗ 404 Not Found (Error)</button>
+              <button type="button" class="chip" data-scene="network">⚡ Offline (Network Error)</button>
+            </div>
+            <span id="uiNetBadge" class="status-badge ok">Network: GET 200 OK</span>
+          </div>
+
+          <div class="split-2">
+            <div>
+              <div style="font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 6px;">
+                Pantalla que ve el usuario
+              </div>
+              <div id="uiPreview" class="ui-preview-box"></div>
+            </div>
+            <div>
+              <div style="font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 6px;">
+                Traza interna (Código + Network)
+              </div>
+              <pre class="code-block" id="uiTrace" style="margin-top: 0; min-height: 165px;"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 14: PARTE PRÁCTICA 1 PASO A PASO (POKÉAPI) -->
+      <section class="slide wide" data-title="Parte 1: api-consola.ts paso a paso">
+        <span class="eyebrow ok">Práctica Parte 1 · Construido en 4 Pasos Claros</span>
+        <h2>Cómo armar <code>api-consola.ts</code> en Node.js (sin perderte)</h2>
+        <p class="lead">
+          Node.js LTS ya trae <code>fetch()</code> incluido. Mirá los 4 bloques ordenados de arriba hacia abajo:
+        </p>
+
+        <div class="split-2" style="margin-top: 8px;">
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div class="card" style="padding: 10px 12px;">
+              <span class="phase-num">Paso 1 · Definir solo los campos que usás (de Postman)</span>
+              <pre class="code-block"><code><span class="tok-kw">interface</span> <span class="tok-type">TipoSlot</span> { type: { name: <span class="tok-type">string</span> }; }
+<span class="tok-kw">interface</span> <span class="tok-type">Pokemon</span> {
+  id: <span class="tok-type">number</span>;
+  name: <span class="tok-type">string</span>;
+  weight: <span class="tok-type">number</span>;
+  types: <span class="tok-type">TipoSlot</span>[];
+}</code></pre>
+            </div>
+
+            <div class="card" style="padding: 10px 12px;">
+              <span class="phase-num node">Paso 2 · Función async que hace fetch + valida res.ok</span>
+              <pre class="code-block"><code><span class="tok-kw">async function</span> <span class="tok-fn">buscarPokemon</span>(nombre: <span class="tok-type">string</span>): <span class="tok-type">Promise</span>&lt;<span class="tok-type">Pokemon</span>&gt; {
+  <span class="tok-kw">const</span> url = <span class="tok-str">`https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(nombre.toLowerCase())}`</span>;
+  <span class="tok-kw">const</span> res = <span class="tok-kw">await</span> <span class="tok-fn">fetch</span>(url);
+  <span class="tok-kw">if</span> (!res.ok) <span class="tok-kw">throw new</span> <span class="tok-type">Error</span>(<span class="tok-str">`Error HTTP ${res.status}`</span>);
+  <span class="tok-kw">return</span> (<span class="tok-kw">await</span> res.<span class="tok-fn">json</span>()) <span class="tok-kw">as</span> <span class="tok-type">Pokemon</span>;
+}</code></pre>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div class="card" style="padding: 10px 12px;">
+              <span class="phase-num js">Paso 3 y 4 · Envolver en try/catch y probar 200 + 404</span>
+              <pre class="code-block"><code><span class="tok-kw">async function</span> <span class="tok-fn">mostrarPokemon</span>(nombre: <span class="tok-type">string</span>): <span class="tok-type">Promise</span>&lt;<span class="tok-type">void</span>&gt; {
+  <span class="tok-kw">try</span> {
+    <span class="tok-kw">const</span> p = <span class="tok-kw">await</span> <span class="tok-fn">buscarPokemon</span>(nombre);
+    <span class="tok-kw">const</span> tipos = p.types.<span class="tok-fn">map</span>((t) =&gt; t.type.name).<span class="tok-fn">join</span>(<span class="tok-str">", "</span>);
+    console.log(<span class="tok-str">`✅ #${p.id} ${p.name} | Tipos: ${tipos} | Peso: ${p.weight}`</span>);
+  } <span class="tok-kw">catch</span> (error: <span class="tok-type">unknown</span>) {
+    <span class="tok-kw">const</span> msg = error <span class="tok-kw">instanceof</span> <span class="tok-type">Error</span> ? error.message : <span class="tok-str">"Error"</span>;
+    console.error(<span class="tok-str">`❌ "${nombre}" → ${msg}`</span>);
+  }
+}
+
+<span class="tok-kw">async function</span> <span class="tok-fn">main</span>(): <span class="tok-type">Promise</span>&lt;<span class="tok-type">void</span>&gt; {
+  <span class="tok-kw">await</span> <span class="tok-fn">mostrarPokemon</span>(<span class="tok-str">"pikachu"</span>);     <span class="tok-cmt">// Caso 1: 200 OK</span>
+  <span class="tok-kw">await</span> <span class="tok-fn">mostrarPokemon</span>(<span class="tok-str">"noexiste999"</span>); <span class="tok-cmt">// Caso 2: 404</span>
+}
+<span class="tok-fn">main</span>();</code></pre>
+            </div>
+
+            <div class="card accent-node" style="padding: 9px 12px;">
+              <span class="phase-num node">Salida real en terminal (`node api-consola.ts`)</span>
+              <pre class="code-block" style="margin-top: 3px;"><code>✅ #25 pikachu | Tipos: electric | Peso: 60
+❌ "noexiste999" → Error HTTP 404</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 15: PARTE PRÁCTICA 2 (VITE + WEB-STARTER + DEVTOOLS) -->
+      <section class="slide wide" data-title="Parte 2: Vite, web-starter y DevTools">
+        <span class="eyebrow">Práctica Parte 2 · Primer proyecto con Vite</span>
+        <h2>Tu primer proyecto con <code>Vite</code> + <code>web-starter</code></h2>
+        <p class="lead">
+          Primera vez usando un proyecto web moderno (el mismo que vas a usar con React en Semana 5).
+          Vos solo completás <code>src/main.ts</code> devolviendo un array de <code>TarjetaItem[]</code>.
+        </p>
+
+        <div class="grid-4" style="margin-top: 9px;">
+          <div class="card">
+            <span class="phase-num">package.json</span>
+            <p>Lista las librerías del proyecto y sus comandos (<code>dev</code> y <code>build</code>).</p>
+          </div>
+          <div class="card">
+            <span class="phase-num">npm install</span>
+            <p>Baja librerías en <code>node_modules/</code> (nunca se sube a Git).</p>
+          </div>
+          <div class="card">
+            <span class="phase-num node">npm run dev</span>
+            <p><strong>Vite</strong> levanta <code>localhost:5173</code> y recarga al guardar.</p>
+          </div>
+          <div class="card">
+            <span class="phase-num js">npm run build</span>
+            <p>Corre <code>tsc --noEmit</code> (chequeo real de tipos) + arma <code>dist/</code>.</p>
+          </div>
+        </div>
+
+        <div class="split-2" style="margin-top: 9px;">
+          <pre class="code-block" style="margin-top: 0;"><code><span class="tok-cmt">// En src/main.ts adaptás PokéAPI (o tu API) a TarjetaItem[]:</span>
+<span class="tok-kw">return</span> [{
+  id: p.id,
+  titulo: <span class="tok-str">`#${p.id} ${p.name}`</span>,
+  subtitulo: <span class="tok-str">`Peso: ${p.weight} · Altura: ${p.height}`</span>,
+  imagen: p.sprites.front_default ?? <span class="tok-kw">undefined</span>,
+  badge: p.types.<span class="tok-fn">map</span>((t) =&gt; t.type.name).<span class="tok-fn">join</span>(<span class="tok-str">" / "</span>),
+}];</code></pre>
+
+          <div class="card accent-js">
+            <span class="phase-num js">DevTools (F12) en tu web</span>
+            <p><strong>1. Elements:</strong> mirá las tarjetas <code>&lt;article&gt;</code> creadas en <code>#grilla-resultados</code>.</p>
+            <p><strong>2. Network → Fetch/XHR:</strong> verificá <code>200</code> / <code>404</code>, headers CORS y <strong>Preview</strong> JSON.</p>
+            <p><strong>3. Throttling → Offline:</strong> simulá corte de Internet para ver tu recuadro rojo de error.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 16: CAZADOR DE BUGS (4 BUGS CON POKÉAPI) -->
+      <section class="slide wide" data-title="Cazador de Bugs (4 errores clásicos)">
+        <span class="eyebrow err">Entrenamiento Examen 1 · Interactivo</span>
+        <h2>Cazador de Bugs: 4 errores clásicos de Semana 3</h2>
+        <p class="lead">Leé el código roto y decí en voz alta qué está mal antes de revelar la solución.</p>
+
+        <div class="sim-panel">
+          <div class="sim-toolbar">
+            <div class="chip-group">
+              <button type="button" class="chip bug-tab active">Bug #1 · Falta await</button>
+              <button type="button" class="chip bug-tab">Bug #2 · Sin response.ok</button>
+              <button type="button" class="chip bug-tab">Bug #3 · JSON como any</button>
+              <button type="button" class="chip bug-tab">Bug #4 · Contagio async</button>
+            </div>
+            <button type="button" class="primary" id="bugRevealBtn">Revelar solución</button>
+          </div>
+
+          <div class="grid-2" style="margin-top: 0;">
+            <div>
+              <span class="phase-num err">Código con error</span>
+              <pre class="code-block" id="bugBrokenCode"></pre>
+            </div>
+            <div>
+              <span class="phase-num node">Solución correcta</span>
+              <div id="bugHiddenPlaceholder" class="hidden-placeholder">
+                ¿Cuál es el bug? Tiralo en voz alta y apretá "Revelar solución".
+              </div>
+              <div id="bugSolutionWrap" style="display: none;">
+                <pre class="code-block" id="bugFixedCode"></pre>
+                <div class="callout ok" id="bugExplain" style="margin-top: 8px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 17: APIS VERIFICADAS + ENTREGABLE 3 + EXAMEN 1 -->
+      <section class="slide wide" data-title="APIs, Entregable 3 y Examen 1">
+        <span class="eyebrow ok">Entregable 3 (Jueves 23:59) + Previa Examen 1</span>
+        <h2>Elegí tu API, entregá por PR y preparate para Semana 4</h2>
+
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>API verificada (CORS + 200/404)</th>
+              <th><code>GET</code> válido (<code>200</code>)</th>
+              <th><code>GET</code> inexistente (<code>404</code>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>PokéAPI</strong> *(ejemplo de clase)*</td><td><code>pokeapi.co/api/v2/pokemon/pikachu</code></td><td><code>.../pokemon/noexiste999</code></td></tr>
+            <tr><td><strong>Rick &amp; Morty</strong></td><td><code>rickandmortyapi.com/api/character</code></td><td><code>.../character/999999</code></td></tr>
+            <tr><td><strong>DummyJSON Products / Recipes</strong></td><td><code>dummyjson.com/products?limit=20</code></td><td><code>.../products/999999</code></td></tr>
+            <tr><td><strong>Spaceflight News</strong> *(Swagger real)*</td><td><code>api.spaceflightnewsapi.net/v4/articles/?limit=12</code></td><td><code>.../v4/articles/999999999/</code></td></tr>
+            <tr><td><strong>SWAPI (Star Wars)</strong></td><td><code>swapi.py4e.com/api/people/</code></td><td><code>.../people/999999/</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="grid-2" style="margin-top: 10px;">
+          <div class="card accent-ts">
+            <span class="phase-num">Tu entrega en entregas/&lt;tu-usuario&gt;/semana-03/</span>
+            <p><strong>1. Postman:</strong> probá <code>200</code> + <code>404</code> y dejá el resumen.</p>
+            <p><strong>2. <code>api-consola.ts</code>:</strong> <code>fetch</code> tipado + <code>response.ok</code> + <code>try/catch</code>.</p>
+            <p><strong>3. <code>web/</code>:</strong> copia de <code>web-starter</code> con <code>src/main.ts</code> completo y <code>npm run build</code> OK (<strong>cero <code>node_modules/</code> en Git</strong>).</p>
+          </div>
+          <div class="card accent-err">
+            <span class="phase-num err">🔥 Semana 4 — Examen Eliminatorio 1 (nota ≥ 7)</span>
+            <p><strong>40 % Pseudocódigo Tipado (40 min, sin IA):</strong> tipos/interfaces, <code>async/await</code>, <code>try/catch</code>, <code>response.ok</code> y filtros.</p>
+            <p><strong>30 % Oral individual (15 min):</strong> Semanas 1–3 sin apuntes.</p>
+            <p><strong>30 % Entregable 3:</strong> funcionando y defendido línea por línea.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <span class="kbd">←</span> <span class="kbd">→</span> navegar ·
+        <span class="kbd">G</span> índice ·
+        <span class="kbd">F</span> pantalla ·
+        <span class="kbd">T</span> tema
+      </div>
+      <div class="controls">
+        <button type="button" id="prevBtn">← Anterior</button>
+        <button type="button" class="primary" id="nextBtn">Siguiente →</button>
+      </div>
+    </footer>
+
+    <!-- Modal de índice -->
+    <div class="modal-backdrop" id="overviewModal" role="dialog" aria-modal="true" aria-label="Índice de diapositivas">
+      <div class="modal">
+        <div class="modal-head">
+          <strong>Índice — Semana 3 (17 slides)</strong>
+          <button type="button" id="closeModalBtn">Cerrar (Esc)</button>
+        </div>
+        <div class="overview-grid" id="overviewGrid"></div>
+      </div>
+    </div>
+
+    <script>
+      /* ================================
+         NAVEGACIÓN, TEMA Y FULLSCREEN
+         ================================ */
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const progressFill = document.getElementById('progressFill');
+      const slideCounterBtn = document.getElementById('slideCounterBtn');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const themeBtn = document.getElementById('themeBtn');
+      const fsBtn = document.getElementById('fsBtn');
+      const overviewModal = document.getElementById('overviewModal');
+      const overviewGrid = document.getElementById('overviewGrid');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+
+      let currentSlide = 0;
+
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle('dark', dark);
+        themeBtn.textContent = dark ? '☀️ Claro' : '🌙 OLED';
+        try { localStorage.setItem('wtdev-theme', dark ? 'dark' : 'light'); } catch {}
+      }
+      const savedTheme = (() => { try { return localStorage.getItem('wtdev-theme'); } catch { return null; } })();
+      applyTheme(savedTheme === 'dark');
+
+      function renderSlides(updateHash = true) {
+        slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+        const pct = ((currentSlide + 1) / slides.length) * 100;
+        progressFill.style.width = `${pct}%`;
+        slideCounterBtn.textContent = `${currentSlide + 1} / ${slides.length}`;
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === slides.length - 1;
+        if (updateHash) history.replaceState(null, '', `#${currentSlide + 1}`);
+        Array.from(overviewGrid.children).forEach((el, i) => el.classList.toggle('current', i === currentSlide));
+      }
+
+      function goTo(index) {
+        currentSlide = Math.max(0, Math.min(slides.length - 1, index));
+        renderSlides();
+      }
+
+      function buildOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((s, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'overview-item';
+          btn.innerHTML = `<span class="overview-num">SLIDE ${String(i + 1).padStart(2, '0')}</span><span class="overview-title">${s.dataset.title || ''}</span>`;
+          btn.addEventListener('click', () => {
+            overviewModal.classList.remove('open');
+            goTo(i);
+          });
+          overviewGrid.appendChild(btn);
+        });
+      }
+
+      prevBtn.addEventListener('click', () => goTo(currentSlide - 1));
+      nextBtn.addEventListener('click', () => goTo(currentSlide + 1));
+      themeBtn.addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark')));
+      fsBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      });
+      slideCounterBtn.addEventListener('click', () => overviewModal.classList.add('open'));
+      closeModalBtn.addEventListener('click', () => overviewModal.classList.remove('open'));
+      overviewModal.addEventListener('click', (e) => {
+        if (e.target === overviewModal) overviewModal.classList.remove('open');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'Escape') { overviewModal.classList.remove('open'); return; }
+        if (overviewModal.classList.contains('open')) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') goTo(currentSlide + 1);
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') goTo(currentSlide - 1);
+        else if (e.key.toLowerCase() === 'g') overviewModal.classList.add('open');
+        else if (e.key.toLowerCase() === 't') applyTheme(!document.documentElement.classList.contains('dark'));
+        else if (e.key.toLowerCase() === 'f') fsBtn.click();
+      });
+
+      const hashNum = parseInt(location.hash.replace('#', ''), 10);
+      if (!Number.isNaN(hashNum) && hashNum >= 1 && hashNum <= slides.length) currentSlide = hashNum - 1;
+
+      /* ================================
+         WIDGET #1: ÁRBOL DEL DOM INTERACTIVO (SLIDE 3)
+         ================================ */
+      const domChips = Array.from(document.querySelectorAll('#domControls .chip'));
+      const nodeForm = document.getElementById('node-form');
+      const nodeGrilla = document.getElementById('node-grilla');
+      const nodeGrillaChildren = document.getElementById('node-grilla-children');
+      const domHtmlExtra = document.getElementById('domHtmlExtra');
+      const domStepTitle = document.getElementById('domStepTitle');
+      const domStepDesc = document.getElementById('domStepDesc');
+      const domStepCode = document.getElementById('domStepCode');
+
+      const DOM_STEPS = [
+        {
+          title: 'El navegador arma el árbol',
+          desc: 'Al abrir la web, Chrome lee cada etiqueta HTML y crea un nodo conectado a su padre. Todavía no hay tarjetas adentro de #grilla.',
+          code: `// El DOM ya existe en el objeto global:\nconsole.log(document.body);`
+        },
+        {
+          title: '1. Buscar un nodo en el árbol',
+          desc: 'TypeScript le pide al DOM la referencia exacta del <div id="grilla"> para poder meter tarjetas ahí adentro.',
+          code: `const grilla = document.querySelector("#grilla");\n// Ahora "grilla" apunta directo a ese nodo!`
+        },
+        {
+          title: '2. Escuchar un evento del usuario',
+          desc: 'Le decimos al nodo <form> que nos avise cuando el usuario aprieta Buscar. preventDefault() evita que se recargue la página.',
+          code: `form.addEventListener("submit", (e) => {\n  e.preventDefault();\n  buscarPokemon(input.value);\n});`
+        },
+        {
+          title: '3. Crear y colgar un nodo nuevo',
+          desc: 'Cuando vuelve el JSON de PokéAPI, creamos un <article> nuevo con textContent y lo colgamos adentro de #grilla. ¡La pantalla cambia al instante!',
+          code: `const card = document.createElement("article");\ncard.textContent = "⚡ Pikachu (#25)";\ngrilla.appendChild(card);`
+        }
+      ];
+
+      function renderDomStep(idx) {
+        domChips.forEach((b, i) => b.classList.toggle('active', i === idx));
+        nodeForm.className = 'dom-node' + (idx === 2 ? ' hl-js' : '');
+        nodeGrilla.className = 'dom-node' + (idx === 1 || idx === 3 ? ' hl-ts' : '');
+        nodeGrillaChildren.style.display = idx === 3 ? 'flex' : 'none';
+        domHtmlExtra.textContent = idx === 3 ? '<article>⚡ Pikachu (#25)</article>' : '<!-- vacío al inicio -->';
+        domHtmlExtra.className = idx === 3 ? 'tok-str' : 'tok-cmt';
+        domStepTitle.textContent = DOM_STEPS[idx].title;
+        domStepDesc.textContent = DOM_STEPS[idx].desc;
+        domStepCode.textContent = DOM_STEPS[idx].code;
+      }
+      domChips.forEach((b) => b.addEventListener('click', () => renderDomStep(Number(b.dataset.step))));
+      renderDomStep(0);
+
+      /* ================================
+         WIDGET #2: STATUS CODES (SLIDE 5)
+         ================================ */
+      const STATUS_INFO = {
+        '200': {
+          badge: 'ok',
+          family: 'Familia 2xx · Éxito',
+          title: '200 OK — Todo salió perfecto',
+          desc: 'El servidor entendió tu pedido y te devolvió los datos solicitados en el body (JSON).',
+          example: 'GET https://pokeapi.co/api/v2/pokemon/pikachu → devuelve los datos de Pikachu.'
+        },
+        '201': {
+          badge: 'ok',
+          family: 'Familia 2xx · Éxito',
+          title: '201 Created — Recurso creado',
+          desc: 'Confirma después de un POST que se guardó un registro nuevo en la base de datos.',
+          example: 'POST /api/turnos → se creó el turno #42.'
+        },
+        '400': {
+          badge: 'warn',
+          family: 'Familia 4xx · Error del Cliente',
+          title: '400 Bad Request — Mandaste mal los datos',
+          desc: 'La culpa es del pedido: faltó un campo obligatorio, un formato inválido o un JSON roto.',
+          example: 'POST /api/productos con precio negativo o sin nombre.'
+        },
+        '401': {
+          badge: 'err',
+          family: 'Familia 4xx · Error del Cliente',
+          title: '401 Unauthorized — No te identificaste',
+          desc: 'Falta iniciar sesión o tu token JWT venció. El servidor no sabe quién sos (autenticación).',
+          example: 'Pedir /api/mis-pedidos sin header Authorization: Bearer <token>.'
+        },
+        '403': {
+          badge: 'err',
+          family: 'Familia 4xx · Error del Cliente',
+          title: '403 Forbidden — Sé quién sos, pero no tenés permiso',
+          desc: 'Estás logueado, pero tu rol no alcanza para esa acción (autorización).',
+          example: 'Un cliente intentando borrar un producto en el panel de admin.'
+        },
+        '404': {
+          badge: 'err',
+          family: 'Familia 4xx · Error del Cliente',
+          title: '404 Not Found — No existe lo que pediste',
+          desc: 'La ruta está mal escrita o el Pokémon/ID buscado no existe en el servidor.',
+          example: 'GET https://pokeapi.co/api/v2/pokemon/noexiste999 → {"status":404,"message":"Not Found"}.'
+        },
+        '500': {
+          badge: 'err',
+          family: 'Familia 5xx · Error del Servidor',
+          title: '500 Internal Server Error — Explotó la cocina',
+          desc: 'Tu petición estaba bien, pero el servidor tuvo un bug interno o se cayó la base de datos.',
+          example: 'Error no capturado en el backend remoto.'
+        }
+      };
+
+      const statusChips = Array.from(document.querySelectorAll('#statusChips .chip'));
+      const statusDetail = document.getElementById('statusDetail');
+
+      function renderStatus(code) {
+        statusChips.forEach((b) => b.classList.toggle('active', b.dataset.code === code));
+        const info = STATUS_INFO[code];
+        statusDetail.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong>${info.title}</strong>
+            <span class="status-badge ${info.badge}">${info.family}</span>
+          </div>
+          <p>${info.desc}</p>
+          <p style="font-family: ui-monospace, monospace; font-size: 12px; color: var(--fg);">Ejemplo: ${info.example}</p>
+        `;
+      }
+      statusChips.forEach((b) => b.addEventListener('click', () => renderStatus(b.dataset.code)));
+      renderStatus('200');
+
+      /* ================================
+         WIDGET #3: MINI-POSTMAN POKÉAPI (SLIDE 7)
+         ================================ */
+      const PM_DATA = {
+        pikachu: {
+          status: '200 OK · 118 ms',
+          badge: 'ok',
+          url: 'https://pokeapi.co/api/v2/pokemon/pikachu',
+          body: `{
+  "id": 25,
+  "name": "pikachu",
+  "height": 4,
+  "weight": 60,
+  "types": [
+    { "slot": 1, "type": { "name": "electric" } }
+  ],
+  "sprites": {
+    "front_default": "https://raw.githubusercontent.com/.../25.png"
+  }
+  // ... + otros 15 campos que NO hace falta tipar!
+}`
+        },
+        list: {
+          status: '200 OK · 92 ms',
+          badge: 'ok',
+          url: 'https://pokeapi.co/api/v2/pokemon?limit=12',
+          body: `{
+  "count": 1351,
+  "next": "https://pokeapi.co/api/v2/pokemon?offset=12&limit=12",
+  "results": [
+    { "name": "bulbasaur", "url": "https://pokeapi.co/api/v2/pokemon/1/" },
+    { "name": "ivysaur",   "url": "https://pokeapi.co/api/v2/pokemon/2/" },
+    { "name": "venusaur",  "url": "https://pokeapi.co/api/v2/pokemon/3/" }
+  ]
+}`
+        },
+        notfound: {
+          status: '404 Not Found · 68 ms',
+          badge: 'err',
+          url: 'https://pokeapi.co/api/v2/pokemon/noexiste999',
+          body: `{
+  "status": 404,
+  "message": "Not Found"
+}`
+        }
+      };
+
+      const pmPresets = Array.from(document.querySelectorAll('#pmPresets .chip'));
+      const pmStatus = document.getElementById('pmStatus');
+      const pmUrl = document.getElementById('pmUrl');
+      const pmBody = document.getElementById('pmBody');
+
+      function renderPostman(key) {
+        pmPresets.forEach((b) => b.classList.toggle('active', b.dataset.req === key));
+        const d = PM_DATA[key];
+        pmStatus.textContent = d.status;
+        pmStatus.className = `status-badge ${d.badge}`;
+        pmUrl.textContent = d.url;
+        pmBody.textContent = d.body;
+      }
+      pmPresets.forEach((b) => b.addEventListener('click', () => renderPostman(b.dataset.req)));
+      renderPostman('pikachu');
+
+      /* ================================
+         WIDGET #4: EVENT LOOP DEMO (SLIDE 8)
+         ================================ */
+      const btnRunAsync = document.getElementById('btnRunAsync');
+      const btnRunSync = document.getElementById('btnRunSync');
+      const btnClickTest = document.getElementById('btnClickTest');
+      const clickCountEl = document.getElementById('clickCount');
+      const loopState = document.getElementById('loopState');
+      const loopBar = document.getElementById('loopBar');
+      const loopLog = document.getElementById('loopLog');
+
+      let clicks = 0;
+      btnClickTest.addEventListener('click', () => {
+        clicks += 1;
+        clickCountEl.textContent = String(clicks);
+      });
+
+      btnRunAsync.addEventListener('click', () => {
+        btnRunAsync.disabled = true;
+        btnRunSync.disabled = true;
+        loopState.textContent = 'UI libre ✅';
+        loopLog.className = 'callout ok';
+        loopLog.innerHTML = '<strong>Modo Asíncrono:</strong> el pedido a PokéAPI salió por red. ¡Cliqueá "Clics" ahora! Sube al instante porque el hilo principal NO se congeló.';
+        let pct = 0;
+        const timer = setInterval(() => {
+          pct += 10;
+          loopBar.style.width = `${pct}%`;
+          if (pct >= 100) {
+            clearInterval(timer);
+            loopState.textContent = 'Llegó Pikachu (200)';
+            btnRunAsync.disabled = false;
+            btnRunSync.disabled = false;
+          }
+        }, 150);
+      });
+
+      btnRunSync.addEventListener('click', () => {
+        loopState.textContent = 'Congelado 1.5s...';
+        loopBar.style.width = '50%';
+        loopLog.className = 'callout err';
+        loopLog.innerHTML = '<strong>Modo Bloqueante:</strong> el único hilo quedó trabado. Durante 1.5 segundos ningún clic entra hasta que se destraba.';
+        setTimeout(() => {
+          const end = Date.now() + 1500;
+          while (Date.now() < end) { /* bloqueo intencional didáctico */ }
+          loopBar.style.width = '100%';
+          loopState.textContent = 'Destrabado recién ahora ❌';
+        }, 40);
+      });
+
+      /* ================================
+         WIDGET #5: SIMULADOR DE PROMESA (SLIDE 9)
+         ================================ */
+      const btnPromOk = document.getElementById('btnPromOk');
+      const btnPromFail = document.getElementById('btnPromFail');
+      const btnPromReset = document.getElementById('btnPromReset');
+      const promBadge = document.getElementById('promBadge');
+      const ticketBox = document.getElementById('ticketBox');
+      const ticketStateLabel = document.getElementById('ticketStateLabel');
+      const ticketMsg = document.getElementById('ticketMsg');
+      let promTimer = null;
+
+      function resetPromiseSim() {
+        if (promTimer) clearTimeout(promTimer);
+        ticketBox.className = 'ticket-box';
+        promBadge.className = 'status-badge warn';
+        promBadge.textContent = 'Esperando tu clic';
+        ticketStateLabel.textContent = 'Sin disparar';
+        ticketMsg.innerHTML = 'Hacé clic arriba para disparar una Promesa y ver cómo cambia de <strong>Pending</strong> a <strong>Fulfilled</strong> o <strong>Rejected</strong>.';
+      }
+
+      function runPromiseSim(shouldSucceed) {
+        if (promTimer) clearTimeout(promTimer);
+        ticketBox.className = 'ticket-box pending';
+        promBadge.className = 'status-badge warn';
+        promBadge.textContent = 'Estado: PENDING';
+        ticketStateLabel.textContent = '🟡 Pending';
+        ticketMsg.innerHTML = 'El pedido salió hacia <code>pokeapi.co</code>... Si hoy hicieras <code>console.log(promesa)</code> sin <code>await</code>, verías <code>Promise { &lt;pending&gt; }</code>.';
+
+        promTimer = setTimeout(() => {
+          if (shouldSucceed) {
+            ticketBox.className = 'ticket-box fulfilled';
+            promBadge.className = 'status-badge ok';
+            promBadge.textContent = 'Estado: FULFILLED';
+            ticketStateLabel.textContent = '🟢 Fulfilled';
+            ticketMsg.innerHTML = '<strong>¡El ticket salió de la cocina!</strong> <code>await</code> entrega el objeto real: <code>{ id: 25, name: "pikachu", weight: 60 }</code>.';
+          } else {
+            ticketBox.className = 'ticket-box rejected';
+            promBadge.className = 'status-badge err';
+            promBadge.textContent = 'Estado: REJECTED';
+            ticketStateLabel.textContent = '🔴 Rejected';
+            ticketMsg.innerHTML = '<strong>¡Se cortó la conexión!</strong> La Promesa fue rechazada y salta directo al bloque <code>catch (error)</code>.';
+          }
+        }, 1200);
+      }
+
+      btnPromOk.addEventListener('click', () => runPromiseSim(true));
+      btnPromFail.addEventListener('click', () => runPromiseSim(false));
+      btnPromReset.addEventListener('click', resetPromiseSim);
+      resetPromiseSim();
+
+      /* ================================
+         WIDGET #6: 4 ESTADOS DE UI POKÉAPI (SLIDE 13)
+         ================================ */
+      const UI_SCENES = {
+        data: {
+          net: 'Network: GET 200 OK',
+          badge: 'ok',
+          preview: `
+            <div style="font-size:11.5px; color:var(--muted);">Mostrando 3 resultados</div>
+            <div class="mini-grid">
+              <div class="mini-card"><strong>#1 bulbasaur</strong><span>grass / poison</span></div>
+              <div class="mini-card"><strong>#4 charmander</strong><span>fire</span></div>
+              <div class="mini-card"><strong>#25 pikachu</strong><span>electric</span></div>
+            </div>`,
+          trace: `1. mostrarCargando() → "Cargando..."
+2. await fetch("https://pokeapi.co/api/v2/pokemon?limit=12")
+3. response.ok === true (Status 200)
+4. const data = (await response.json()) as RespuestaLista
+5. mostrarResultados(items) → Estado: DATA ✅`
+        },
+        empty: {
+          net: 'Network: GET 200 OK (filtro = [])',
+          badge: 'warn',
+          preview: `
+            <div style="text-align:center; padding:18px; color:var(--muted); font-size:13px;">
+              No se encontraron resultados para esa búsqueda.
+            </div>`,
+          trace: `1. mostrarCargando() → "Cargando..."
+2. El filtro devolvió 0 coincidencias (items = [])
+3. mostrarResultados([]) → Estado: EMPTY ○
+   (Nunca dejar una pantalla en blanco sin explicar)`
+        },
+        '404': {
+          net: 'Network: GET 404 Not Found',
+          badge: 'err',
+          preview: `
+            <div class="callout err" style="margin-top:0;">
+              <strong>Ocurrió un error al consultar la API</strong><br />
+              Error HTTP 404: No existe el Pokémon "noexiste999".
+            </div>`,
+          trace: `1. mostrarCargando() → "Cargando..."
+2. await fetch(".../pokemon/noexiste999")
+3. response.ok === false (Status 404!)
+4. throw new Error("Error HTTP 404...")
+5. catch (error) → mostrarError(error.message) ❌`
+        },
+        network: {
+          net: 'Network: (failed) ERR_INTERNET_DISCONNECTED',
+          badge: 'err',
+          preview: `
+            <div class="callout err" style="margin-top:0;">
+              <strong>Ocurrió un error al consultar la API</strong><br />
+              Failed to fetch — Verificá tu conexión a Internet.
+            </div>`,
+          trace: `1. DevTools → Network → Throttling: Offline
+2. await fetch(url) → Promesa REJECTED
+3. Salta directo al bloque catch (error: unknown)
+4. mostrarError(error.message) → Estado: ERROR ⚡`
+        }
+      };
+
+      const uiStateChips = Array.from(document.querySelectorAll('#uiStateChips .chip'));
+      const uiNetBadge = document.getElementById('uiNetBadge');
+      const uiPreview = document.getElementById('uiPreview');
+      const uiTrace = document.getElementById('uiTrace');
+      let uiSceneTimer = null;
+
+      function renderUiScene(key) {
+        if (uiSceneTimer) clearTimeout(uiSceneTimer);
+        uiStateChips.forEach((b) => b.classList.toggle('active', b.dataset.scene === key));
+        const s = UI_SCENES[key];
+        uiNetBadge.textContent = s.net;
+        uiNetBadge.className = `status-badge ${s.badge}`;
+        uiPreview.innerHTML = `<div style="text-align:center; padding:24px; color:var(--accent); font-size:13px;">⏳ Cargando datos desde la API...</div>`;
+        uiTrace.textContent = '1. mostrarCargando() → Promesa en estado Pending...';
+        uiSceneTimer = setTimeout(() => {
+          uiPreview.innerHTML = s.preview;
+          uiTrace.textContent = s.trace;
+        }, 360);
+      }
+      uiStateChips.forEach((b) => b.addEventListener('click', () => renderUiScene(b.dataset.scene)));
+      renderUiScene('data');
+
+      /* ================================
+         WIDGET #7: CAZADOR DE BUGS POKÉAPI (SLIDE 16)
+         ================================ */
+      const BUGS = [
+        {
+          broken: `<span class="tok-kw">async function</span> <span class="tok-fn">cargar</span>() {\n  <span class="tok-kw">const</span> res = <span class="tok-err">fetch(url)</span>;\n  console.log(res); <span class="tok-cmt">// Imprime: Promise { &lt;pending&gt; }</span>\n}`,
+          fixed: `<span class="tok-kw">async function</span> <span class="tok-fn">cargar</span>(): <span class="tok-type">Promise</span>&lt;<span class="tok-type">void</span>&gt; {\n  <span class="tok-kw">const</span> res = <span class="tok-kw">await</span> <span class="tok-fn">fetch</span>(url);\n  <span class="tok-kw">const</span> p = (<span class="tok-kw">await</span> res.<span class="tok-fn">json</span>()) <span class="tok-kw">as</span> <span class="tok-type">Pokemon</span>;\n  console.log(p.name);\n}`,
+          explain: '<strong>En criollo:</strong> sin <code>await</code> guardás el ticket (<code>Promise</code>) en vez del Pokémon. Tanto <code>fetch()</code> (sobre) como <code>res.json()</code> (abrir el sobre) llevan <code>await</code>.'
+        },
+        {
+          broken: `<span class="tok-kw">try</span> {\n  <span class="tok-kw">const</span> res = <span class="tok-kw">await</span> <span class="tok-fn">fetch</span>(<span class="tok-str">".../pokemon/noexiste999"</span>);\n  <span class="tok-kw">const</span> p = (<span class="tok-kw">await</span> res.<span class="tok-fn">json</span>()) <span class="tok-kw">as</span> <span class="tok-type">Pokemon</span>;\n  p.<span class="tok-err">types.map</span>(...); <span class="tok-cmt">// 💥 Cannot read properties of undefined</span>\n} <span class="tok-kw">catch</span> (e) { ... }`,
+          fixed: `<span class="tok-kw">try</span> {\n  <span class="tok-kw">const</span> res = <span class="tok-kw">await</span> <span class="tok-fn">fetch</span>(url404);\n  <span class="tok-kw">if</span> (!res.ok) {\n    <span class="tok-kw">throw new</span> <span class="tok-type">Error</span>(<span class="tok-str">\`Error HTTP \${res.status}\`</span>);\n  }\n  <span class="tok-kw">const</span> p = (<span class="tok-kw">await</span> res.<span class="tok-fn">json</span>()) <span class="tok-kw">as</span> <span class="tok-type">Pokemon</span>;\n} <span class="tok-kw">catch</span> (e: <span class="tok-type">unknown</span>) { ... }`,
+          explain: '<strong>En criollo:</strong> <code>fetch()</code> NO tira error en 404. Sin <code>if (!res.ok)</code>, intentás hacer <code>p.types.map</code> sobre <code>{"status":404,"message":"Not Found"}</code>.'
+        },
+        {
+          broken: `<span class="tok-kw">const</span> p: <span class="tok-err">any</span> = <span class="tok-kw">await</span> res.<span class="tok-fn">json</span>();\n<span class="tok-cmt">// El JSON de PokéAPI trae "weight", no "peso"!</span>\nconsole.log(p.<span class="tok-err">peso</span>); <span class="tok-cmt">// undefined</span>`,
+          fixed: `<span class="tok-kw">interface</span> <span class="tok-type">Pokemon</span> { id: <span class="tok-type">number</span>; name: <span class="tok-type">string</span>; weight: <span class="tok-type">number</span>; }\n\n<span class="tok-kw">const</span> p = (<span class="tok-kw">await</span> res.<span class="tok-fn">json</span>()) <span class="tok-kw">as</span> <span class="tok-type">Pokemon</span>;\nconsole.log(p.weight); <span class="tok-cmt">// ✅ 60</span>`,
+          explain: '<strong>En criollo:</strong> con <code>any</code> apagás VS Code. Tipar exacto según lo que viste en Postman te avisa al instante si escribiste <code>p.peso</code> en vez de <code>p.weight</code>.'
+        },
+        {
+          broken: `<span class="tok-cmt">// buscarPokemon() es async → devuelve Promise&lt;Pokemon&gt;</span>\n<span class="tok-kw">const</span> p = <span class="tok-err">buscarPokemon("pikachu")</span>;\nconsole.log(p.<span class="tok-err">name</span>); <span class="tok-cmt">// ❌ Promise no tiene .name!</span>`,
+          fixed: `<span class="tok-kw">async function</span> <span class="tok-fn">main</span>(): <span class="tok-type">Promise</span>&lt;<span class="tok-type">void</span>&gt; {\n  <span class="tok-kw">const</span> p = <span class="tok-kw">await</span> <span class="tok-fn">buscarPokemon</span>(<span class="tok-str">"pikachu"</span>);\n  console.log(p.name); <span class="tok-cmt">// ✅ "pikachu"</span>\n}\n<span class="tok-fn">main</span>();`,
+          explain: '<strong>En criollo (contagio <code>async</code>):</strong> toda función <code>async</code> devuelve un ticket (<code>Promise</code>). Quien la llama también necesita <code>await</code> para abrirlo.'
+        }
+      ];
+
+      const bugTabs = Array.from(document.querySelectorAll('.bug-tab'));
+      const bugRevealBtn = document.getElementById('bugRevealBtn');
+      const bugBrokenCode = document.getElementById('bugBrokenCode');
+      const bugFixedCode = document.getElementById('bugFixedCode');
+      const bugExplain = document.getElementById('bugExplain');
+      const bugSolutionWrap = document.getElementById('bugSolutionWrap');
+      const bugHiddenPlaceholder = document.getElementById('bugHiddenPlaceholder');
+
+      let activeBug = 0;
+      let bugRevealed = false;
+
+      function renderBug() {
+        bugTabs.forEach((b, i) => b.classList.toggle('active', i === activeBug));
+        const b = BUGS[activeBug];
+        bugBrokenCode.innerHTML = `<code>${b.broken}</code>`;
+        bugFixedCode.innerHTML = `<code>${b.fixed}</code>`;
+        bugExplain.innerHTML = b.explain;
+        bugSolutionWrap.style.display = bugRevealed ? 'block' : 'none';
+        bugHiddenPlaceholder.style.display = bugRevealed ? 'none' : 'flex';
+        bugRevealBtn.textContent = bugRevealed ? 'Ocultar solución' : 'Revelar solución';
+      }
+
+      bugTabs.forEach((btn, i) => btn.addEventListener('click', () => {
+        activeBug = i;
+        bugRevealed = false;
+        renderBug();
+      }));
+      bugRevealBtn.addEventListener('click', () => {
+        bugRevealed = !bugRevealed;
+        renderBug();
+      });
+      renderBug();
+
+      /* Init */
+      buildOverview();
+      renderSlides(false);
+    </script>
+  </body>
+</html>
